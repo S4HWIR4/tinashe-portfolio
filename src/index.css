@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mudenga design system — minimalist black & white, agent-native dev agency aesthetic */
+
+@layer base {
+  :root {
+    /* Tinashe Marufu portfolio — black/white/orange/green dark-first */
+    --background: 0 0% 4%;
+    --foreground: 40 30% 96%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 30% 96%;
+
+    --primary: 40 30% 96%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 30% 96%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 62%;
+
+    --accent: 18 95% 55%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 18 95% 55%;
+
+    --radius: 0.25rem;
+
+    --grid-line: 0 0% 14%;
+    --code-bg: 0 0% 8%;
+    --noise-opacity: 0.02;
+
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Geist', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --shadow-sharp: 0 1px 0 0 hsl(0 0% 100% / 0.04);
+    --shadow-elev: 0 30px 80px -30px hsl(18 95% 55% / 0.25);
+
+    /* Brand kit */
+    --brand-orange: 18 95% 55%;
+    --brand-green: 120 100% 20%;
+    --brand-white: 40 30% 96%;
+    --brand-black: 0 0% 4%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 40 12% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 40 12% 96%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 12% 96%;
+    --primary: 40 12% 96%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 12% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 18 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 40 12% 96%;
+    --grid-line: 0 0% 14%;
+    --code-bg: 0 0% 8%;
+  }
+
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 99%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 18 95% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 18 95% 52%;
+    --grid-line: 0 0% 92%;
+    --code-bg: 0 0% 96%;
+    --noise-opacity: 0.015;
+    --shadow-sharp: 0 1px 0 0 hsl(0 0% 0% / 0.04);
+    --shadow-elev: 0 30px 80px -30px hsl(18 95% 55% / 0.18);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 110%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+@layer components {
+  /* Section eyebrow label with orange dot */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-foreground;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-accent;
+  }
+
+  /* Subtle background grid */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .hairline {
+    @apply border-b border-border;
+  }
+
+  .container-x {
+    @apply mx-auto max-w-[1400px] px-6 md:px-10;
+  }
+}
+
+@layer components {
+  /* Futuristic surfaces */
+  .surface-mesh {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, hsl(var(--accent) / 0.08), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, hsl(var(--foreground) / 0.06), transparent 60%),
+      radial-gradient(700px 400px at 50% 120%, hsl(var(--accent) / 0.05), transparent 60%);
+  }
+
+  .surface-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .scanlines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      hsl(var(--foreground) / 0.025) 3px,
+      hsl(var(--foreground) / 0.025) 4px
+    );
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  }
+
+  .orbit-ring {
+    background:
+      conic-gradient(from 0deg, hsl(var(--accent) / 0.6), transparent 30%, hsl(var(--foreground) / 0.4) 60%, transparent 80%, hsl(var(--accent) / 0.6));
+  }
+
+  .glow-accent {
+    box-shadow:
+      0 0 0 1px hsl(var(--accent) / 0.4),
+      0 0 24px -4px hsl(var(--accent) / 0.4),
+      inset 0 0 24px -8px hsl(var(--accent) / 0.2);
+  }
+
+  .glow-fg {
+    box-shadow:
+      0 1px 0 0 hsl(0 0% 100% / 0.6) inset,
+      0 20px 60px -20px hsl(0 0% 0% / 0.25);
+  }
+
+  .ticker {
+    @apply inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground;
+  }
+  .ticker::before {
+    content: "";
+    @apply h-1 w-1 rounded-full bg-accent;
+    box-shadow: 0 0 8px hsl(var(--accent) / 0.8);
+  }
+
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-foreground px-6 font-mono text-xs font-bold uppercase tracking-wider text-background transition-all hover:bg-foreground/90 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-border bg-background px-6 font-mono text-xs font-bold uppercase tracking-wider transition-colors hover:bg-secondary;
+  }
+
+  /* Orange ↔ green swap buttons — hover trades the two brand colors */
+  .btn-orange {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95 active:translate-y-0;
+    background: hsl(var(--brand-orange));
+    color: hsl(var(--brand-white));
+  }
+  .btn-orange:hover {
+    background: hsl(var(--brand-green));
+    color: hsl(var(--brand-white));
+  }
+  .btn-green {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95 active:translate-y-0;
+    background: hsl(var(--brand-green));
+    color: hsl(var(--brand-white));
+  }
+  .btn-green:hover {
+    background: hsl(var(--brand-orange));
+    color: hsl(var(--brand-white));
+  }
+
+  /* White "paper" section — invert palette for sections meant to breathe */
+  .bg-paper {
+    background: hsl(var(--brand-white));
+    color: hsl(var(--brand-black));
+  }
+  .bg-paper .text-muted-foreground { color: hsl(0 0% 30%); }
+  .bg-paper .border-border { border-color: hsl(0 0% 85%); }
+  /* eyebrow uses text-foreground which is near-white in dark mode — force black on paper */
+  .bg-paper .eyebrow { color: hsl(var(--brand-black)); }
+
+  /* Orange + black barber stripes — decorative */
+  .stripes-orange {
+    background-image: repeating-linear-gradient(
+      135deg,
+      hsl(var(--brand-orange)) 0 10px,
+      hsl(var(--brand-black)) 10px 20px
+    );
+  }
+  .stripes-orange-thin {
+    background-image: repeating-linear-gradient(
+      135deg,
+      hsl(var(--brand-orange)) 0 6px,
+      transparent 6px 12px
+    );
+  }
+
+  /* Sticker — little floating rotated badge */
+  .sticker {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-widest shadow-[0_6px_20px_-8px_hsl(0_0%_0%/0.5)];
+    background: hsl(var(--brand-orange));
+    color: hsl(var(--brand-white));
+    transform: rotate(-6deg);
+  }
+  .sticker-green {
+    background: hsl(var(--brand-green));
+    color: hsl(var(--brand-white));
+    transform: rotate(4deg);
+  }
+}
+
+@layer utilities {
+  .font-mono { font-family: var(--font-mono); }
+  .font-display { font-family: var(--font-display); letter-spacing: -0.035em; }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Marquee */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  /* Floating */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  /* Pulse dot */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+  /* Caret blink */
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .animate-blink { animation: blink 1s step-end infinite; }
+
+  /* Reveal on mount */
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-rise { animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .animate-fade { animation: fade-in 0.6s ease-out both; }
+
+  /* Scroll reveal target — toggled by IntersectionObserver via .is-visible */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.1, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Slow rotate */
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 18s linear infinite; }
+
+  /* Sweep highlight (loading bar / accent line) */
+  @keyframes sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+  .animate-sweep { animation: sweep 3s ease-in-out infinite; }
+
+  /* Grid drift */
+  @keyframes grid-drift {
+    from { background-position: 0 0; }
+    to { background-position: 64px 64px; }
+  }
+  .animate-grid-drift { animation: grid-drift 24s linear infinite; }
+
+  /* Hover lift utility */
+  .hover-lift { @apply transition-transform duration-300 hover:-translate-y-1; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 transition-colors; }
+  .link-arrow svg { @apply transition-transform; }
+  .link-arrow:hover svg { transform: translate(2px, -2px); }
+
+  /* Wobble — for emoji/avatar stickers */
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-4px); }
+  }
+  .animate-wobble { animation: wobble 4s ease-in-out infinite; }
+
+  /* Stripe slide-in on reveal */
+  .reveal-stripe {
+    opacity: 0;
+    transform: translateX(-24px) rotate(-8deg);
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  .reveal.is-visible .reveal-stripe,
+  .reveal-stripe.is-visible {
+    opacity: 1;
+    transform: translateX(0) rotate(-8deg);
+  }
+}
