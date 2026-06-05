@@ -3,12 +3,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, Edit3, Eye, EyeOff, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 type Field = {
   name: string;
   label: string;
-  type?: "text" | "textarea" | "number" | "boolean" | "array" | "url";
+  type?: "text" | "textarea" | "number" | "boolean" | "array" | "url" | "image";
   placeholder?: string;
+  folder?: string; // storage folder for image type
 };
 
 export type CrudConfig = {
@@ -290,6 +292,12 @@ const EditDrawer = ({
                   onChange={(e) => update(f.name, e.target.value.split("\n").map((s) => s.trim()).filter(Boolean))}
                   placeholder="One per line"
                   className="w-full rounded-sm border border-border bg-background px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-foreground/20"
+                />
+              ) : f.type === "image" ? (
+                <ImageUpload
+                  value={(form[f.name] as string) ?? ""}
+                  onChange={(url) => update(f.name, url)}
+                  folder={f.folder ?? "uploads"}
                 />
               ) : (
                 <input

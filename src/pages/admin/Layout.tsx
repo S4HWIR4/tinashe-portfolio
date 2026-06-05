@@ -85,8 +85,8 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen flex bg-background">
-      {/* Sidebar */}
-      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-border bg-card">
+      {/* Sidebar — sticky to viewport, nav scrolls independently */}
+      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-border bg-card sticky top-0 h-screen">
         <div className="p-5 border-b border-border">
           <NavLink to="/admin" className="flex items-center gap-2 group">
             <LogoMark variant="dark" />

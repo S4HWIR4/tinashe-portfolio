@@ -483,7 +483,7 @@ VALUES
 ('AWS / Cloud',      80, 6, true),
 ('Python',           78, 7, true),
 ('Docker / DevOps',  75, 8, true)
-ON CONFLICT DO NOTHING;
+ON CONFLICT (name) DO NOTHING;
 
 
 -- ============================================================
@@ -501,7 +501,7 @@ VALUES
 ('Software Developer', 'Sasai Fintech', '2018 – 2020',
  'Core contributor to mobile money and remittance features serving 2M+ users across Southern Africa.',
  3, true)
-ON CONFLICT DO NOTHING;
+ON CONFLICT (role, company) DO NOTHING;
 
 
 -- ============================================================

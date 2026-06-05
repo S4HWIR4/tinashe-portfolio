@@ -16,7 +16,7 @@ const AdminTeamMembers = () => (
         { name: "name", label: "Name" },
         { name: "role", label: "Role" },
         { name: "bio", label: "Bio", type: "textarea" },
-        { name: "avatar_url", label: "Avatar URL", type: "url" },
+        { name: "avatar_url", label: "Avatar", type: "image", folder: "avatars" },
         { name: "linkedin_url", label: "LinkedIn URL", type: "url" },
         { name: "github_url", label: "GitHub URL", type: "url" },
       ],

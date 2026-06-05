@@ -20,7 +20,7 @@ const AdminTestimonials = () => (
         { name: "author", label: "Author" },
         { name: "role", label: "Role" },
         { name: "company", label: "Company" },
-        { name: "avatar_url", label: "Avatar URL", type: "url" },
+        { name: "avatar_url", label: "Avatar", type: "image", folder: "avatars" },
       ],
     }}
   />

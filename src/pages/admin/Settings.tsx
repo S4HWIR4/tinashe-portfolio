@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminPageHeader, AdminLoading } from "@/components/admin/shared";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 import { useToast } from "@/hooks/use-toast";
 
 const SETTINGS = [
@@ -19,7 +20,7 @@ const SETTINGS = [
       { name: "cta_primary", label: "Primary CTA label" },
       { name: "cta_secondary", label: "Secondary CTA label" },
       { name: "resume_url", label: "Resume URL", placeholder: "https://…" },
-      { name: "portrait_url", label: "Portrait image URL", placeholder: "https://…" },
+      { name: "portrait_url", label: "Portrait image", type: "image" as const, folder: "hero" },
       { name: "availability", label: "Availability badge" },
     ],
   },
@@ -31,7 +32,7 @@ const SETTINGS = [
       { name: "eyebrow", label: "Eyebrow" },
       { name: "heading", label: "Heading", type: "textarea" },
       { name: "body", label: "Body", type: "textarea" },
-      { name: "image_url", label: "Image URL", placeholder: "https://…" },
+      { name: "image_url", label: "About image", type: "image" as const, folder: "about" },
     ],
   },
   {
@@ -188,7 +189,13 @@ const SettingsCard = ({ config }: { config: (typeof SETTINGS)[number] }) => {
             <label className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-1.5">
               {f.label}
             </label>
-            {"type" in f && f.type === "json" ? (
+            {"type" in f && f.type === "image" ? (
+              <ImageUpload
+                value={(form[f.name] as string) ?? ""}
+                onChange={(url) => setForm({ ...form, [f.name]: url })}
+                folder={"folder" in f ? (f as { folder: string }).folder : "uploads"}
+              />
+            ) : "type" in f && f.type === "json" ? (
               <>
                 <textarea
                   rows={6}

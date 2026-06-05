@@ -34,7 +34,7 @@ const AdminProjects = () => (
         { name: "quote_author", label: "Quote author" },
         { name: "quote_role", label: "Quote role" },
         { name: "next_slug", label: "Next case study slug" },
-        { name: "cover_image", label: "Cover image URL", type: "url" },
+        { name: "cover_image", label: "Cover Image", type: "image", folder: "projects" },
         { name: "published", label: "Published", type: "boolean" },
       ],
       defaultValues: { published: true, metrics: [] },

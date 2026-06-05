@@ -14,7 +14,7 @@ const AdminBrands = () => (
       ],
       fields: [
         { name: "name", label: "Name" },
-        { name: "logo_url", label: "Logo URL (optional)", type: "url" },
+        { name: "logo_url", label: "Logo", type: "image", folder: "brands" },
         { name: "website_url", label: "Website URL (optional)", type: "url" },
       ],
     }}

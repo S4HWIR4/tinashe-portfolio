@@ -15,7 +15,7 @@ const AdminSkills = () => (
       fields: [
         { name: "name", label: "Name" },
         { name: "percent", label: "Level (0–100)", type: "number" },
-        { name: "icon_url", label: "Icon URL (optional)", type: "url" },
+        { name: "icon_url", label: "Icon", type: "image", folder: "icons" },
       ],
     }}
   />
