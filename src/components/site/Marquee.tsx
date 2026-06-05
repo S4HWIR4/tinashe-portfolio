@@ -1,9 +1,47 @@
 import { useTrustedBrands } from "@/hooks/use-content";
+import type { Database } from "@/integrations/supabase/types";
+
+type TrustedBrand = Database["public"]["Tables"]["trusted_brands"]["Row"];
+
+const brandItemClass =
+  "group mx-8 inline-flex h-14 min-w-[120px] items-center justify-center transition-colors";
+
+const BrandItem = ({ brand }: { brand: TrustedBrand }) => {
+  const content = brand.logo_url ? (
+    <img
+      src={brand.logo_url}
+      alt={brand.name}
+      loading="lazy"
+      decoding="async"
+      className="max-h-10 max-w-[160px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+    />
+  ) : (
+    <span className="font-display text-2xl font-semibold tracking-tight text-muted-foreground/70 transition-colors group-hover:text-foreground md:text-3xl">
+      {brand.name}
+    </span>
+  );
+
+  if (brand.website_url) {
+    return (
+      <a
+        href={brand.website_url}
+        target="_blank"
+        rel="noreferrer"
+        className={brandItemClass}
+        aria-label={brand.name}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return <div className={brandItemClass}>{content}</div>;
+};
 
 export const Marquee = () => {
   const { data } = useTrustedBrands();
-  const clients = (data ?? []).map((b) => b.name);
-  if (clients.length === 0) return null;
+  const brands = data ?? [];
+  if (brands.length === 0) return null;
 
   return (
     <section className="hairline border-t border-border py-10 overflow-hidden">
@@ -12,13 +50,8 @@ export const Marquee = () => {
       </div>
       <div className="relative">
         <div className="flex animate-marquee whitespace-nowrap">
-          {[...clients, ...clients].map((name, i) => (
-            <div
-              key={i}
-              className="mx-10 font-display text-2xl md:text-3xl font-semibold tracking-tight text-muted-foreground/70 hover:text-foreground transition-colors"
-            >
-              {name}
-            </div>
+          {[...brands, ...brands].map((brand, i) => (
+            <BrandItem key={`${brand.id}-${i}`} brand={brand} />
           ))}
         </div>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent" />
