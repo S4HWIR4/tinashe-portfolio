@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Save } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+
 import { AdminPageHeader, AdminLoading } from "@/components/admin/shared";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { useToast } from "@/hooks/use-toast";
@@ -145,8 +145,10 @@ const SettingsCard = ({ config }: { config: (typeof SETTINGS)[number] }) => {
   const { data, isLoading } = useQuery({
     queryKey: ["site_settings", config.key],
     queryFn: async () => {
-      const { data } = await supabase.from("site_settings").select("value").eq("key", config.key).maybeSingle();
-      return (data?.value ?? {}) as Record<string, unknown>;
+      const res = await fetch(`/api/admin/settings/${config.key}`);
+      if (!res.ok) throw new Error(await res.text());
+      const json = await res.json();
+      return (json.value ?? {}) as Record<string, unknown>;
     },
   });
 
@@ -159,10 +161,12 @@ const SettingsCard = ({ config }: { config: (typeof SETTINGS)[number] }) => {
       if (Object.values(jsonErrors).some(Boolean)) {
         throw new Error("Fix the JSON fields before saving.");
       }
-      const { error } = await supabase
-        .from("site_settings")
-        .upsert([{ key: config.key, value: form as never }], { onConflict: "key" });
-      if (error) throw error;
+      const res = await fetch(`/api/admin/settings/${config.key}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ value: form }),
+      });
+      if (!res.ok) throw new Error(await res.text());
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["site_settings"] });

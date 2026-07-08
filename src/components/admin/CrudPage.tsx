@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, Edit3, Eye, EyeOff, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+
 import { useToast } from "@/hooks/use-toast";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 
@@ -40,13 +40,9 @@ export const CrudPage = ({ config }: { config: CrudConfig }) => {
   const list = useQuery({
     queryKey: [config.table],
     queryFn: async () => {
-      const orderCol = config.hasSortOrder ? "sort_order" : "created_at";
-      const { data, error } = await supabase
-        .from(config.table as never)
-        .select("*")
-        .order(orderCol as never, { ascending: config.hasSortOrder });
-      if (error) throw error;
-      return data as Record<string, unknown>[];
+      const res = await fetch(`/api/admin/${config.table}`);
+      if (!res.ok) throw new Error(await res.text());
+      return res.json() as Promise<Record<string, unknown>[]>;
     },
   });
 
@@ -56,13 +52,23 @@ export const CrudPage = ({ config }: { config: CrudConfig }) => {
       const payload = { ...record };
       delete payload.id;
       delete payload.created_at;
+      delete payload.createdAt;
       delete payload.updated_at;
+      delete payload.updatedAt;
       if (id) {
-        const { error } = await supabase.from(config.table as never).update(payload as never).eq("id", id as string);
-        if (error) throw error;
+        const res = await fetch(`/api/admin/${config.table}/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(await res.text());
       } else {
-        const { error } = await supabase.from(config.table as never).insert(payload as never);
-        if (error) throw error;
+        const res = await fetch(`/api/admin/${config.table}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(await res.text());
       }
     },
     onSuccess: () => {
@@ -76,8 +82,8 @@ export const CrudPage = ({ config }: { config: CrudConfig }) => {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from(config.table as never).delete().eq("id", id);
-      if (error) throw error;
+      const res = await fetch(`/api/admin/${config.table}/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(await res.text());
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [config.table] });
@@ -87,9 +93,9 @@ export const CrudPage = ({ config }: { config: CrudConfig }) => {
   });
 
   const toggleVisible = useMutation({
-    mutationFn: async ({ id, visible }: { id: string; visible: boolean }) => {
-      const { error } = await supabase.from(config.table as never).update({ visible } as never).eq("id", id);
-      if (error) throw error;
+    mutationFn: async ({ id }: { id: string; visible: boolean }) => {
+      const res = await fetch(`/api/admin/${config.table}/${id}/visible`, { method: "PATCH" });
+      if (!res.ok) throw new Error(await res.text());
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [config.table] });

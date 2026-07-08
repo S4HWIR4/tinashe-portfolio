@@ -120,7 +120,7 @@ export const About = () => {
               id: c.id as string,
               top: c.title as string,
               middle: c.issuer as string,
-              bottom: c.year_range as string | null,
+              bottom: c.yearRange as string | null,
               body: c.status as string | null,
             }))}
           />

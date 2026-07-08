@@ -1,11 +1,12 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
 import { writeFileSync } from "fs";
 import { resolve } from "path";
+import { drizzle } from "drizzle-orm/libsql";
+import { createClient } from "@libsql/client";
+import { eq } from "drizzle-orm";
+import { projects } from "../src/db/schema";
 
 const BASE_URL = "https://tinashe.co.zw";
-const SUPABASE_URL = "https://khslfrxpqmvbezidtdvw.supabase.co";
-const SUPABASE_ANON =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtoc2xmcnhwcW12YmV6aWR0ZHZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyODYzNjIsImV4cCI6MjA5Mjg2MjM2Mn0.efspkMD8bHJQU34wKud97D5eH0Ve2g5EKTW0nrzuLBg";
 
 interface SitemapEntry {
   path: string;
@@ -23,26 +24,25 @@ const staticEntries: SitemapEntry[] = [
 
 async function fetchProjectSlugs(): Promise<SitemapEntry[]> {
   try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/projects?select=slug,updated_at`,
-      {
-        headers: {
-          apikey: SUPABASE_ANON,
-          Authorization: `Bearer ${SUPABASE_ANON}`,
-        },
-      }
-    );
-    if (!res.ok) return [];
-    const rows = (await res.json()) as { slug: string; updated_at?: string }[];
+    const url = process.env.TURSO_DATABASE_URL ?? "file:./local.db";
+    const authToken = process.env.TURSO_AUTH_TOKEN;
+    const client = createClient({ url, authToken });
+    const db = drizzle(client);
+
+    const rows = await db
+      .select({ slug: projects.slug, updatedAt: projects.updatedAt })
+      .from(projects)
+      .where(eq(projects.published, true));
     return rows
       .filter((r) => r.slug)
       .map((r) => ({
         path: `/work/${r.slug}`,
-        lastmod: r.updated_at ? r.updated_at.split("T")[0] : today,
+        lastmod: r.updatedAt ? new Date(r.updatedAt).toISOString().split("T")[0] : today,
         changefreq: "monthly" as const,
         priority: "0.8",
       }));
-  } catch {
+  } catch (err) {
+    console.error("Failed to fetch project slugs for sitemap:", err);
     return [];
   }
 }

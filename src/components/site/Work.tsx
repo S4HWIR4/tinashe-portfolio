@@ -32,10 +32,12 @@ export const Work = () => {
             className="reveal group grid lg:grid-cols-12 gap-6 lg:gap-10 mb-12 rounded-sm border border-border overflow-hidden bg-card hover:border-accent/60 transition-colors"
           >
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden">
-              {lead.cover_image ? (
+              {lead.coverImage ? (
                 <img
-                  src={lead.cover_image}
+                  src={lead.coverImage}
                   alt={lead.client}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               ) : (
@@ -73,10 +75,12 @@ export const Work = () => {
               className="reveal group rounded-sm border border-border overflow-hidden bg-card hover:border-accent/60 transition-colors flex flex-col"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                {p.cover_image ? (
+                {p.coverImage ? (
                   <img
-                    src={p.cover_image}
+                    src={p.coverImage}
                     alt={p.client}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (

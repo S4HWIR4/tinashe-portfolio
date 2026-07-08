@@ -4,10 +4,10 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { CTA } from "@/components/site/CTA";
 import { useReveal } from "@/hooks/use-reveal";
-import { useEffect } from "react";
 import { useProjects } from "@/hooks/use-content";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";
 import { Sticker, CornerStripes } from "@/components/site/Decor";
+import { useSEO } from "@/hooks/use-seo";
 
 type Metric = { label: string; value: string };
 
@@ -16,13 +16,32 @@ const Work = () => {
   const { data: projects } = useProjects();
   useVisitTracker();
 
-  useEffect(() => {
-    document.title = "Case Studies — Tinashe Marufu";
-    const meta = document.querySelector('meta[name="description"]');
-    const desc = "Case studies from Tinashe Marufu: production software shipped for biotech, fintech, logistics, and AI platforms.";
-    if (meta) meta.setAttribute("content", desc);
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", window.location.origin + "/work");
-  }, []);
+  const title = "Case Studies — Tinashe Marufu";
+  const description =
+    "Case studies from Tinashe Marufu: production software shipped for biotech, fintech, logistics, and AI platforms.";
+
+  useSEO({
+    title,
+    description,
+    path: "/work",
+    image: "/og-image.jpg",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: title,
+      description,
+      url: "https://tinashe.co.zw/work",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: (projects ?? []).map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `https://tinashe.co.zw/work/${project.slug}`,
+          name: project.client,
+        })),
+      },
+    },
+  });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -55,13 +74,13 @@ const Work = () => {
                     to={`/work/${p.slug}`}
                     className="reveal group bg-card rounded-sm border border-border overflow-hidden hover:border-[hsl(var(--brand-green))] transition-colors flex flex-col"
                   >
-                    {/* Cover image */}
                     <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
-                      {p.cover_image ? (
+                      {p.coverImage ? (
                         <img
-                          src={p.cover_image}
+                          src={p.coverImage}
                           alt={`${p.client} — ${p.title}`}
                           loading="lazy"
+                          decoding="async"
                           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (

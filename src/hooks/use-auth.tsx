@@ -1,77 +1,67 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
-
-type Ctx = {
-  session: Session | null;
-  user: User | null;
-  isAdmin: boolean;
-  loading: boolean;
-  signOut: () => Promise<void>;
-};
-
-const AuthContext = createContext<Ctx>({
-  session: null,
-  user: null,
-  isAdmin: false,
-  loading: true,
-  signOut: async () => {},
-});
+import { useEffect, useState, type ReactNode, useCallback } from "react";
+import { authClient } from "@/lib/auth-client";
+import { User, Session } from "better-auth";
+import { AuthContext } from "@/hooks/auth-context";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    // Subscribe FIRST
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
-      setSession(s);
-      if (s?.user) {
-        // defer role check to avoid deadlock
-        setTimeout(async () => {
-          const { data } = await supabase
-            .from("user_roles")
-            .select("role")
-            .eq("user_id", s.user.id)
-            .eq("role", "admin")
-            .maybeSingle();
-          setIsAdmin(!!data);
-        }, 0);
-      } else {
-        setIsAdmin(false);
-      }
-    });
+  const syncSession = useCallback(async (nextSession: Session | null, nextUser: User | null) => {
+    setSession(nextSession);
+    setUser(nextUser);
 
-    // THEN check existing session
-    supabase.auth.getSession().then(async ({ data }) => {
-      setSession(data.session);
-      if (data.session?.user) {
-        const { data: roleData } = await supabase
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", data.session.user.id)
-          .eq("role", "admin")
-          .maybeSingle();
-        setIsAdmin(!!roleData);
-      }
+    if (!nextUser) {
+      setIsAdmin(false);
       setLoading(false);
-    });
+      return;
+    }
 
-    return () => sub.subscription.unsubscribe();
+    try {
+      const res = await fetch("/api/admin/me");
+      const data = await res.json();
+      setIsAdmin(Boolean(data?.admin));
+    } catch {
+      setIsAdmin(false);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    const run = async () => {
+      setLoading(true);
+      const { data } = await authClient.getSession();
+      if (!cancelled) {
+        await syncSession(data?.session ?? null, data?.user ?? null);
+      }
+    };
+
+    void run();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [syncSession]);
+
   const signOut = async () => {
-    await supabase.auth.signOut();
+    await authClient.signOut();
+    setSession(null);
+    setUser(null);
+    setIsAdmin(false);
   };
 
   return (
     <AuthContext.Provider
-      value={{ session, user: session?.user ?? null, isAdmin, loading, signOut }}
+      value={{ session, user, isAdmin, loading, signOut }}
     >
       {children}
     </AuthContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+

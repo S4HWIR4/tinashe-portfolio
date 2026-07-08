@@ -1,24 +1,45 @@
-import { useNavigate, Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/use-auth";
+import { authClient } from "@/lib/auth-client";
+import { useAuth } from "@/hooks/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { LogoMark } from "@/components/site/LogoMark";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useSEO } from "@/hooks/use-seo";
 
 const AdminLogin = () => {
-  const { session, isAdmin, loading } = useAuth();
-  const navigate = useNavigate();
+  const { session, user, isAdmin, loading } = useAuth();
+  const location = useLocation();
+
+  useSEO({
+    title: "Admin Login | Tinashe Marufu",
+    description: "Private admin login for Tinashe Marufu's portfolio.",
+    path: "/admin/login",
+    canonical: "https://tinashe.co.zw/admin/login",
+    robots: "noindex, nofollow",
+  });
+
   const { toast } = useToast();
   const [googleLoading, setGoogleLoading] = useState(false);
+  const authError = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+    const error = params.get("error");
+    const description = params.get("error_description");
+
+    if (!error) return null;
+    if (error === "ADMIN_SIGN_IN_NOT_ALLOWED") {
+      return "This Google account is not allowed to access the admin.";
+    }
+
+    return description || "Google sign in failed.";
+  }, [location.search]);
 
   const onGoogle = async () => {
     setGoogleLoading(true);
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { error } = await authClient.signIn.social({
       provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/admin`,
-      },
+      callbackURL: `${window.location.origin}/admin`,
+      errorCallbackURL: `${window.location.origin}/admin/login`,
     });
     if (error) {
       setGoogleLoading(false);
@@ -28,7 +49,7 @@ const AdminLogin = () => {
         variant: "destructive",
       });
     }
-    // on success Supabase redirects the browser — no navigate() needed
+    // on success Better Auth redirects the browser — no navigate() needed
   };
 
   if (loading) {
@@ -53,8 +74,14 @@ const AdminLogin = () => {
         <div className="rounded-sm border border-border bg-card p-8 shadow-[var(--shadow-elev)]">
           <h1 className="font-display text-2xl font-semibold tracking-tight">Sign in</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Welcome back. Sign in to manage the site.
+            Sign in with your Google account to access the private admin area.
           </p>
+
+          {authError && (
+            <div className="mt-4 rounded-sm border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
+              {authError}
+            </div>
+          )}
 
           <button
             type="button"
@@ -78,7 +105,7 @@ const AdminLogin = () => {
 
         {session && !isAdmin && (
           <div className="mt-4 rounded-sm border border-destructive/30 bg-destructive/5 p-4 text-sm">
-            You're signed in but not an admin. Ask an existing admin to grant access.
+            You're signed in as <strong>{user?.email}</strong>, but this account does not have admin access.
           </div>
         )}
       </div>

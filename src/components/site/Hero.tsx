@@ -37,7 +37,7 @@ export const Hero = () => {
               {hero?.greeting ?? "// zvirisei, world"}
             </div>
 
-            <h1 className="font-display text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.95] font-semibold text-balance animate-rise">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[0.95] font-semibold text-balance animate-rise">
               {hero?.name_top ?? "Tinashe Marufu"}
               <br />
               <span className="relative inline-block">
@@ -51,7 +51,7 @@ export const Hero = () => {
             </h1>
 
             <p
-              className="mt-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed animate-rise"
+              className="mt-8 max-w-xl text-sm md:text-base text-muted-foreground leading-relaxed animate-rise"
               style={{ animationDelay: "120ms" }}
             >
               {hero?.subtitle ??
@@ -119,7 +119,8 @@ export const Hero = () => {
                     <img
                       src={hero.portrait_url}
                       alt="Tinashe Marufu"
-                      loading="lazy"
+                      loading="eager"
+                      fetchPriority="high"
                       decoding="async"
                       className="w-full h-auto object-cover aspect-[4/5]"
                     />

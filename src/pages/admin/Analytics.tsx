@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+
 import { AdminPageHeader, AdminLoading } from "@/components/admin/shared";
 import { BarChart, Bar, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid, LineChart, Line } from "recharts";
 
@@ -7,14 +7,10 @@ const useAnalytics = () =>
   useQuery({
     queryKey: ["admin-analytics"],
     queryFn: async () => {
-      const since = new Date(Date.now() - 30 * 86400000).toISOString();
-      const { data: rows } = await supabase
-        .from("site_visits")
-        .select("path, referrer, created_at")
-        .gte("created_at", since)
-        .limit(10000);
-
-      const visits = rows ?? [];
+      const res = await fetch("/api/admin/analytics");
+      if (!res.ok) throw new Error(await res.text());
+      const analytics = await res.json();
+      const visits: { path: string; referrer: string | null; created_at: number }[] = analytics.recentVisits ?? [];
 
       // Daily series
       const daily: Record<string, number> = {};
@@ -54,7 +50,7 @@ const useAnalytics = () =>
         .map(([host, count]) => ({ host, count }));
 
       return {
-        total: visits.length,
+        total: analytics.visits30 ?? 0,
         series: Object.entries(daily).map(([date, visits]) => ({ date: date.slice(5), visits })),
         topPaths,
         topReferrers,

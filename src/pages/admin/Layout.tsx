@@ -1,4 +1,4 @@
-import { NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Inbox,
@@ -20,10 +20,11 @@ import {
   Award,
   UserSquare2,
 } from "lucide-react";
-import { useAuth } from "@/hooks/use-auth";
+import { useAuth } from "@/hooks/auth-context";
 import { LogoMark } from "@/components/site/LogoMark";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { useSEO } from "@/hooks/use-seo";
 
 const NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -51,6 +52,15 @@ const NAV = [
 const AdminLayout = () => {
   const { session, isAdmin, loading, signOut, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useSEO({
+    title: "Admin | Tinashe Marufu",
+    description: "Private admin area for Tinashe Marufu's portfolio.",
+    path: location.pathname,
+    canonical: `https://tinashe.co.zw${location.pathname}`,
+    robots: "noindex, nofollow",
+  });
 
   if (loading) {
     return (
@@ -66,8 +76,7 @@ const AdminLayout = () => {
         <div className="max-w-md text-center">
           <h1 className="font-display text-2xl font-semibold mb-2">Not an admin</h1>
           <p className="text-sm text-muted-foreground mb-6">
-            Your account ({user?.email}) doesn't have admin access. Ask an existing admin to grant
-            you the role from the Admins page.
+            Your account ({user?.email}) is not the approved admin Google account for this site.
           </p>
           <button
             onClick={async () => {
@@ -153,8 +162,25 @@ const AdminLayout = () => {
           >
             <LogOut className="h-4 w-4" /> Sign out
           </button>
-          <div className="px-3 pt-2 text-[10px] font-mono text-muted-foreground truncate">
-            {user?.email}
+          <div className="mx-3 mt-2 rounded-sm border border-border bg-background/70 p-3">
+            <div className="flex items-center gap-3 min-w-0">
+              {user?.image ? (
+                <img src={user.image} alt={user.name ?? user.email ?? "Admin"} className="h-9 w-9 rounded-full object-cover" />
+              ) : (
+                <div className="h-9 w-9 rounded-full bg-secondary flex items-center justify-center text-xs font-mono text-foreground">
+                  {(user?.name ?? user?.email ?? "A").slice(0, 1).toUpperCase()}
+                </div>
+              )}
+              <div className="min-w-0">
+                <div className="font-medium text-sm truncate">{user?.name ?? "Signed in"}</div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Google admin
+                </div>
+              </div>
+            </div>
+            <div className="mt-2 truncate text-[10px] font-mono text-muted-foreground">
+              {user?.email}
+            </div>
           </div>
         </div>
       </aside>

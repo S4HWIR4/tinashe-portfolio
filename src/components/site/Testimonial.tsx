@@ -89,9 +89,9 @@ export const Testimonial = () => {
                 "{t.quote}"
               </blockquote>
               <div className="mt-10 flex items-center gap-4">
-                {t.avatar_url ? (
+                {t.avatarUrl ? (
                   <img
-                    src={t.avatar_url}
+                    src={t.avatarUrl}
                     alt={t.author}
                     loading="lazy"
                     decoding="async"

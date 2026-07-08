@@ -1,8 +1,16 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { useSEO } from "@/hooks/use-seo";
 
 const NotFound = () => {
   const location = useLocation();
+
+  useSEO({
+    title: "404 — Page Not Found | Tinashe Marufu",
+    description: "The page you were looking for could not be found.",
+    path: location.pathname,
+    robots: "noindex, nofollow",
+  });
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);

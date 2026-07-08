@@ -13,7 +13,7 @@ const FALLBACK_GROUPS: Group[] = [
   },
   {
     label: "Data & Cloud",
-    items: ["PostgreSQL", "Supabase", "Redis", "Vercel", "AWS"],
+    items: ["PostgreSQL", "Turso", "Redis", "Vercel", "AWS"],
   },
   {
     label: "Tooling",

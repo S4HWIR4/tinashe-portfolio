@@ -14,25 +14,86 @@ import { AIWorkflow } from "@/components/site/AIWorkflow";
 import { useEffect } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";
+import { useSiteSetting } from "@/hooks/use-content";
+import { useSEO } from "@/hooks/use-seo";
+
+type SeoCopy = {
+  title?: string;
+  description?: string;
+};
+
+type SocialCopy = {
+  github?: string;
+  linkedin?: string;
+};
 
 const Index = () => {
   const ref = useReveal<HTMLDivElement>();
   useVisitTracker();
+  const { data: seo } = useSiteSetting<SeoCopy>("seo");
+  const { data: social } = useSiteSetting<SocialCopy>("social");
+
+  const title = seo?.title ?? "Tinashe Marufu — Software Engineer · Harare, Zimbabwe";
+  const description =
+    seo?.description ??
+    "Tinashe Marufu — software engineer based in Harare, Zimbabwe. Building production web, mobile, and AI systems for ambitious teams.";
+
+  useSEO({
+    title,
+    description,
+    path: "/",
+    image: "/og-image.jpg",
+    imageAlt: "Tinashe Marufu — Software Engineer",
+    keywords: [
+      "Tinashe Marufu",
+      "software engineer Harare",
+      "freelance developer Zimbabwe",
+      "React developer",
+      "TypeScript engineer",
+      "full stack engineer Africa",
+      "AI-assisted development",
+    ],
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Tinashe Marufu",
+        jobTitle: "Software Engineer",
+        url: "https://tinashe.co.zw/",
+        image: "https://tinashe.co.zw/og-image.jpg",
+        description,
+        sameAs: [social?.github, social?.linkedin].filter(Boolean),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Harare",
+          addressCountry: "ZW",
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Tinashe Marufu",
+        url: "https://tinashe.co.zw/",
+        inLanguage: "en",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: "Tinashe Marufu — Software Engineering",
+        url: "https://tinashe.co.zw/",
+        image: "https://tinashe.co.zw/og-image.jpg",
+        areaServed: "Worldwide",
+        priceRange: "$$",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Harare",
+          addressCountry: "ZW",
+        },
+      },
+    ],
+  });
 
   useEffect(() => {
-    document.title = "Tinashe Marufu — Software Engineer · Harare";
-    const meta = document.querySelector('meta[name="description"]');
-    const desc =
-      "Tinashe Marufu — software engineer based in Harare, Zimbabwe. Building production web, mobile, and AI systems for ambitious teams.";
-    if (meta) meta.setAttribute("content", desc);
-    else {
-      const m = document.createElement("meta");
-      m.name = "description";
-      m.content = desc;
-      document.head.appendChild(m);
-    }
-
-    // Smooth scroll for in-page hash links
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const link = target.closest('a[href^="#"], a[href^="/#"]') as HTMLAnchorElement | null;

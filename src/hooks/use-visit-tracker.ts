@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
 
 const SESSION_KEY = "mudenga_visit_session";
 
@@ -26,16 +25,17 @@ export const useVisitTracker = () => {
     logged.current.add(pathname);
 
     const session_id = getSessionId();
-    supabase
-      .from("site_visits")
-      .insert({
+    fetch("/api/visits", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         path: pathname,
         referrer: document.referrer || null,
         user_agent: navigator.userAgent.slice(0, 500),
         session_id,
-      })
-      .then(() => {
-        // ignore
-      });
+      }),
+    }).catch(() => {
+      // ignore
+    });
   }, [pathname]);
 };

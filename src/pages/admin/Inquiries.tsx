@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Mail, Building2, Calendar, Trash2, CheckCircle2, Archive, Inbox } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+
 import { AdminPageHeader, AdminLoading } from "@/components/admin/shared";
 import { useToast } from "@/hooks/use-toast";
 
@@ -11,11 +11,10 @@ const useInquiries = (status: Status | "all") =>
   useQuery({
     queryKey: ["inquiries", status],
     queryFn: async () => {
-      let q = supabase.from("inquiries").select("*").order("created_at", { ascending: false });
-      if (status !== "all") q = q.eq("status", status);
-      const { data, error } = await q;
-      if (error) throw error;
-      return data;
+      const query = status !== "all" ? `?status=${status}` : "";
+      const res = await fetch(`/api/admin/inquiries${query}`);
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
     },
   });
 
@@ -28,8 +27,12 @@ const AdminInquiries = () => {
 
   const updateStatus = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: Status }) => {
-      const { error } = await supabase.from("inquiries").update({ status }).eq("id", id);
-      if (error) throw error;
+      const res = await fetch(`/api/admin/inquiries/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      if (!res.ok) throw new Error(await res.text());
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["inquiries"] });
@@ -40,8 +43,8 @@ const AdminInquiries = () => {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("inquiries").delete().eq("id", id);
-      if (error) throw error;
+      const res = await fetch(`/api/admin/inquiries/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(await res.text());
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["inquiries"] });

@@ -1,11 +1,13 @@
 import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+
 import { useSiteSetting } from "@/hooks/use-content";
 import { Sticker, CornerStripes } from "@/components/site/Decor";
 
-const CONTACT_IMAGE = "https://images.pexels.com/photos/7562029/pexels-photo-7562029.jpeg";
+const CONTACT_IMAGE_BASE = "https://images.pexels.com/photos/7562029/pexels-photo-7562029.jpeg";
+const CONTACT_IMAGE_MOBILE = `${CONTACT_IMAGE_BASE}?auto=compress&cs=tinysrgb&w=800`;
+const CONTACT_IMAGE_DESKTOP = `${CONTACT_IMAGE_BASE}?auto=compress&cs=tinysrgb&w=1200`;
 
 type CTAProps     = { source?: string; compact?: boolean };
 type CtaCopy      = { eyebrow?: string; heading_top?: string; heading_bottom?: string; subtitle?: string };
@@ -21,6 +23,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const startedAtRef = useRef(Date.now());
 
   const set = (field: string) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -49,18 +52,25 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
     setSubmitting(true);
 
     try {
-      const { error } = await supabase.from("inquiries").insert({
-        name:    form.name.trim()    || null,
-        email:   form.email.trim(),
-        company: form.company.trim() || null,
-        message: form.message.trim(),
-        source,
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim() || null,
+          email: form.email.trim(),
+          company: form.company.trim() || null,
+          message: form.message.trim(),
+          source,
+          website: honeypotRef.current?.value || "",
+          started_at: startedAtRef.current,
+        }),
       });
 
-      if (error) throw new Error(error.message);
+      if (!res.ok) throw new Error(await res.text());
 
       setSent(true);
       setForm({ name: "", email: "", company: "", message: "" });
+      startedAtRef.current = Date.now();
       toast.success("Message sent! I'll reply within one business day.");
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Something went wrong. Try again.";
@@ -84,7 +94,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
           {/* Mobile image banner */}
           <div className="lg:hidden relative h-56 w-full">
             <img
-              src={CONTACT_IMAGE}
+              src={CONTACT_IMAGE_MOBILE}
               alt="Get in touch"
               loading="lazy"
               decoding="async"
@@ -195,7 +205,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
           {/* Image column — desktop only */}
           <div className="hidden lg:block relative">
             <img
-              src={CONTACT_IMAGE}
+              src={CONTACT_IMAGE_DESKTOP}
               alt="Get in touch"
               loading="lazy"
               decoding="async"

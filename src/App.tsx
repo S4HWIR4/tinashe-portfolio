@@ -1,16 +1,20 @@
 import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/use-auth";
 import { ThemeProvider } from "@/hooks/use-theme";
-import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 // Eagerly load the main landing page — it's always the first thing users see
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
+
+// Chat launcher widget, not needed for first paint — keep it out of the main bundle
+const FloatingWhatsApp = lazy(() =>
+  import("react-floating-whatsapp").then((m) => ({ default: m.FloatingWhatsApp }))
+);
 
 // Lazy-load everything else so the main bundle stays lean
 const Work = lazy(() => import("./pages/Work.tsx"));
@@ -40,17 +44,19 @@ const WhatsAppWidget = () => {
   const { pathname } = useLocation();
   if (pathname.startsWith("/admin")) return null;
   return (
-    <FloatingWhatsApp
-      phoneNumber="263776498283"
-      accountName="Tinashe Marufu"
-      statusMessage="Typically replies within 1 hour"
-      chatMessage="Hi! 👋 Got a project in mind? I'd love to hear about it."
-      placeholder="Type a message…"
-      avatar="/tinashe-logo.png"
-      messageDelay={1}
-      allowClickAway
-      allowEsc
-    />
+    <Suspense fallback={null}>
+      <FloatingWhatsApp
+        phoneNumber="263776498283"
+        accountName="Tinashe Marufu"
+        statusMessage="Typically replies within 1 hour"
+        chatMessage="Hi! 👋 Got a project in mind? I'd love to hear about it."
+        placeholder="Type a message…"
+        avatar="/tinashe-logo.png"
+        messageDelay={1}
+        allowClickAway
+        allowEsc
+      />
+    </Suspense>
   );
 };
 
@@ -77,8 +83,6 @@ const App = () => (
                 <Route path="/" element={<Index />} />
                 <Route path="/work" element={<Work />} />
                 <Route path="/work/:slug" element={<ProjectDetail />} />
-                <Route path="/services" element={<Navigate to="/#services" replace />} />
-                <Route path="/pricing" element={<Navigate to="/#services" replace />} />
 
                 {/* Admin */}
                 <Route path="/admin/login" element={<AdminLogin />} />

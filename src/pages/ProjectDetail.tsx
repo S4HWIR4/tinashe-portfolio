@@ -7,6 +7,7 @@ import { CTA } from "@/components/site/CTA";
 import { useProject, useProjects } from "@/hooks/use-content";
 import { useReveal } from "@/hooks/use-reveal";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";
+import { useSEO } from "@/hooks/use-seo";
 
 type Metric = { label: string; value: string };
 
@@ -17,11 +18,52 @@ const ProjectDetail = () => {
   const ref = useReveal<HTMLDivElement>();
   useVisitTracker();
 
+  useSEO(
+    project
+      ? {
+          title: `${project.client} — Case Study · Tinashe Marufu`,
+          description:
+            project.summary ??
+            project.tagline ??
+            `${project.client} case study by Tinashe Marufu.`,
+          path: `/work/${project.slug}`,
+          image: project.coverImage ?? "/og-image.jpg",
+          imageAlt: `${project.client} case study cover`,
+          type: "article",
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: `${project.client} — ${project.title}`,
+            description:
+              project.summary ??
+              project.tagline ??
+              `${project.client} case study by Tinashe Marufu.`,
+            image: project.coverImage
+              ? new URL(project.coverImage, window.location.origin).toString()
+              : "https://tinashe.co.zw/og-image.jpg",
+            dateModified: project.updatedAt,
+            author: {
+              "@type": "Person",
+              name: "Tinashe Marufu",
+              url: "https://tinashe.co.zw/",
+            },
+            publisher: {
+              "@type": "Person",
+              name: "Tinashe Marufu",
+            },
+            mainEntityOfPage: `https://tinashe.co.zw/work/${project.slug}`,
+            keywords: [...(project.stack ?? []), ...(project.services ?? [])],
+          },
+        }
+      : {
+          title: "Case Study — Tinashe Marufu",
+          description: "Case study by Tinashe Marufu.",
+          path: slug ? `/work/${slug}` : "/work",
+        }
+  );
+
   useEffect(() => {
     if (!project) return;
-    document.title = `${project.client} — Case Study · Tinashe Marufu`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta && project.summary) meta.setAttribute("content", project.summary);
     window.scrollTo(0, 0);
   }, [project]);
 
@@ -35,8 +77,8 @@ const ProjectDetail = () => {
   if (!project) return <Navigate to="/work" replace />;
 
   const metrics = (project.metrics as unknown as Metric[]) ?? [];
-  const next = project.next_slug
-    ? (allProjects ?? []).find((p) => p.slug === project.next_slug)
+  const next = project.nextSlug
+    ? (allProjects ?? []).find((p) => p.slug === project.nextSlug)
     : undefined;
 
   return (
@@ -161,14 +203,14 @@ const ProjectDetail = () => {
                   </div>
                 </div>
               )}
-              {project.quote_text && (
+              {project.quoteText && (
                 <figure className="reveal border-l-2 border-accent pl-6 md:pl-8 py-2">
                   <blockquote className="font-display text-2xl md:text-3xl leading-tight tracking-tight text-balance">
-                    "{project.quote_text}"
+                    "{project.quoteText}"
                   </blockquote>
-                  {(project.quote_author || project.quote_role) && (
+                  {(project.quoteAuthor || project.quoteRole) && (
                     <figcaption className="mt-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                      {project.quote_author}{project.quote_role ? ` — ${project.quote_role}` : ""}
+                      {project.quoteAuthor}{project.quoteRole ? ` — ${project.quoteRole}` : ""}
                     </figcaption>
                   )}
                 </figure>

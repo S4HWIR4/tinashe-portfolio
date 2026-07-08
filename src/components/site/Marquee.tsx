@@ -1,15 +1,20 @@
 import { useTrustedBrands } from "@/hooks/use-content";
-import type { Database } from "@/integrations/supabase/types";
-
-type TrustedBrand = Database["public"]["Tables"]["trusted_brands"]["Row"];
+type TrustedBrand = {
+  id: string;
+  name: string;
+  logoUrl?: string | null;
+  websiteUrl?: string | null;
+  sortOrder?: number;
+  visible?: boolean;
+};
 
 const brandItemClass =
   "group mx-8 inline-flex h-14 min-w-[120px] items-center justify-center transition-colors";
 
 const BrandItem = ({ brand }: { brand: TrustedBrand }) => {
-  const content = brand.logo_url ? (
+  const content = brand.logoUrl ? (
     <img
-      src={brand.logo_url}
+      src={brand.logoUrl}
       alt={brand.name}
       loading="lazy"
       decoding="async"
@@ -21,10 +26,10 @@ const BrandItem = ({ brand }: { brand: TrustedBrand }) => {
     </span>
   );
 
-  if (brand.website_url) {
+  if (brand.websiteUrl) {
     return (
       <a
-        href={brand.website_url}
+        href={brand.websiteUrl}
         target="_blank"
         rel="noreferrer"
         className={brandItemClass}

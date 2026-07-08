@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Inbox, Eye, Briefcase, ArrowUpRight, Mail } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+
 import { AdminPageHeader, AdminLoading } from "@/components/admin/shared";
 import {
   LineChart,
@@ -17,27 +17,9 @@ const useDashboard = () =>
   useQuery({
     queryKey: ["admin-dashboard"],
     queryFn: async () => {
-      const since30 = new Date(Date.now() - 30 * 86400000).toISOString();
-      const since7 = new Date(Date.now() - 7 * 86400000).toISOString();
-
-      const [visits30, visits7, visitsAll, newInquiries, totalProjects, recent] = await Promise.all([
-        supabase.from("site_visits").select("id", { count: "exact", head: true }).gte("created_at", since30),
-        supabase.from("site_visits").select("id", { count: "exact", head: true }).gte("created_at", since7),
-        supabase.from("site_visits").select("id", { count: "exact", head: true }),
-        supabase.from("inquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
-        supabase.from("projects").select("id", { count: "exact", head: true }),
-        supabase
-          .from("inquiries")
-          .select("id, name, email, message, created_at, status")
-          .order("created_at", { ascending: false })
-          .limit(5),
-      ]);
-
-      // Build daily series for last 30 days
-      const { data: visitRows } = await supabase
-        .from("site_visits")
-        .select("created_at")
-        .gte("created_at", since30);
+      const res = await fetch("/api/admin/analytics");
+      if (!res.ok) throw new Error(await res.text());
+      const analytics = await res.json();
 
       const buckets: Record<string, number> = {};
       for (let i = 29; i >= 0; i--) {
@@ -45,7 +27,7 @@ const useDashboard = () =>
         const key = d.toISOString().slice(0, 10);
         buckets[key] = 0;
       }
-      (visitRows ?? []).forEach((r) => {
+      (analytics.recentVisits ?? []).forEach((r: { created_at: number }) => {
         const key = new Date(r.created_at).toISOString().slice(0, 10);
         if (key in buckets) buckets[key]++;
       });
@@ -55,12 +37,12 @@ const useDashboard = () =>
       }));
 
       return {
-        visits30: visits30.count ?? 0,
-        visits7: visits7.count ?? 0,
-        visitsAll: visitsAll.count ?? 0,
-        newInquiries: newInquiries.count ?? 0,
-        totalProjects: totalProjects.count ?? 0,
-        recent: recent.data ?? [],
+        visits30: analytics.visits30 ?? 0,
+        visits7: analytics.visits7 ?? 0,
+        visitsAll: analytics.visitsTotal ?? 0,
+        newInquiries: analytics.newInquiries ?? 0,
+        totalProjects: analytics.projectsTotal ?? 0,
+        recent: analytics.recentInquiries ?? [],
         series,
       };
     },

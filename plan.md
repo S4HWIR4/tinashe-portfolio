@@ -1,6 +1,6 @@
 ## Overview
 
-Add a full admin panel backed by Lovable Cloud (Supabase) to manage every dynamic part of the Mudenga site, plus inquiry capture, site visit analytics, and a refreshed logo mark with orange + dark green stripes.
+Add a full admin panel backed by Turso + Vercel Functions to manage every dynamic part of the Mudenga site, plus inquiry capture, site visit analytics, and a refreshed logo mark with orange + dark green stripes.
 
 ## 1. Logo update (site-wide)
 
@@ -86,7 +86,7 @@ All list views: search, sort, pagination, inline status toggle, delete with conf
 
 ## 7. Wire public site to live data
 
-Replace static imports from `src/data/projects.ts`, `src/data/packages.ts`, and the hardcoded arrays in `Process.tsx`, `Marquee.tsx`, `Testimonial.tsx` with React Query hooks fetching from Supabase. Keep the static files as seed data — run a one-time seed insert so the site looks identical on first load.
+Replace static imports from `src/data/projects.ts`, `src/data/packages.ts`, and the hardcoded arrays in `Process.tsx`, `Marquee.tsx`, `Testimonial.tsx` with React Query hooks fetching from the app API backed by Turso. Keep the static files as seed data — run a one-time seed insert so the site looks identical on first load.
 
 ## 8. Suggested additions you didn't mention
 
@@ -107,7 +107,7 @@ I recommend including these in the CMS — let me know if you want to skip any:
 - Roles in dedicated `user_roles` table with `app_role` enum and SECURITY DEFINER `has_role()` function (avoids recursive RLS)
 - Forms: react-hook-form + zod resolvers; existing Shadcn form components
 - Data fetching: `@tanstack/react-query` with optimistic updates on admin mutations
-- Image uploads: Supabase Storage `media` bucket, public read, admin write
+- Image uploads: Vercel Blob storage, served through `/api/blob/*`
 - Charts: existing `recharts` (already in shadcn chart) for analytics sparklines and bar charts
 - Drag reorder: `@dnd-kit/core` (small, used only in admin)
 - Visit tracking is fire-and-forget; failures never block render

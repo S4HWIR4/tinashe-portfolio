@@ -1,8 +1,5 @@
 import { useRef, useState } from "react";
 import { ImageIcon, Loader2, X } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-
-const BUCKET = "portfolio";
 
 interface Props {
   value: string;
@@ -19,25 +16,28 @@ export const ImageUpload = ({ value, onChange, folder = "uploads" }: Props) => {
     setError(null);
     setUploading(true);
 
-    const ext  = file.name.split(".").pop();
-    const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("folder", folder);
 
-    const { error: upErr } = await supabase.storage
-      .from(BUCKET)
-      .upload(path, file, { upsert: false, contentType: file.type });
+    try {
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
 
-    if (upErr) {
-      const msg = upErr.message.toLowerCase().includes("bucket")
-        ? `Storage bucket "${BUCKET}" not found. Go to Supabase → Storage → New bucket, name it "${BUCKET}", enable Public, and save.`
-        : upErr.message;
-      setError(msg);
+      if (!res.ok) {
+        const msg = await res.text();
+        throw new Error(msg);
+      }
+
+      const { url } = await res.json();
+      onChange(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed");
+    } finally {
       setUploading(false);
-      return;
     }
-
-    const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
-    onChange(data.publicUrl);
-    setUploading(false);
   };
 
   const onPick = (e: React.ChangeEvent<HTMLInputElement>) => {
