@@ -1,6 +1,6 @@
-import { methodRouter, readBody, json, ApiError, type ApiRequest, type ApiResponse } from "#lib/api";
-import { db } from "#db/client";
-import { siteVisits } from "#db/schema";
+import { methodRouter, readBody, json, ApiError, type ApiRequest, type ApiResponse } from "../src/lib/api.js";
+import { db } from "../src/db/client.js";
+import { siteVisits } from "../src/db/schema.js";
 
 async function createVisit(req: ApiRequest, res: ApiResponse) {
   const body = await readBody<Record<string, string>>(req);

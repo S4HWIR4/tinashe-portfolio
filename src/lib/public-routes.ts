@@ -1,6 +1,6 @@
 import { eq, desc, asc } from "drizzle-orm";
-import { db } from "#db/client";
-import { tableMap, type TableName } from "#db/schema";
+import { db } from "../db/client.js";
+import { tableMap, type TableName } from "../db/schema.js";
 import type { ApiRequest, ApiResponse, Handler } from "./api";
 import { json, ApiError } from "./api";
 

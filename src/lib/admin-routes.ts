@@ -1,9 +1,9 @@
 import { and, eq, desc, asc, sql } from "drizzle-orm";
-import { db } from "#db/client";
-import { tableMap, adminTables, type TableName, siteSettings, inquiries, userRoles, siteVisits, user } from "#db/schema";
+import { db } from "../db/client.js";
+import { tableMap, adminTables, type TableName, siteSettings, inquiries, userRoles, siteVisits, user } from "../db/schema.js";
 import { requireAdmin, json, ApiError, readBody, type ApiRequest, type ApiResponse } from "./api";
 import { parseJsonFields } from "./public-routes";
-import { PRIMARY_ADMIN_EMAIL } from "#lib/admin-access";
+import { PRIMARY_ADMIN_EMAIL } from "./admin-access.js";
 
 const jsonColumns = ["features", "outcomes", "approach", "services", "stack", "metrics"];
 

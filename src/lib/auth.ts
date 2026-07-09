@@ -1,9 +1,9 @@
 import { APIError, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { eq } from "drizzle-orm";
-import { db } from "#db/client";
-import { user, session, account, verification } from "#db/schema";
-import { isAllowedAdminEmail, normalizeEmail } from "#lib/admin-access";
+import { db } from "../db/client.js";
+import { user, session, account, verification } from "../db/schema.js";
+import { isAllowedAdminEmail, normalizeEmail } from "./admin-access.js";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {

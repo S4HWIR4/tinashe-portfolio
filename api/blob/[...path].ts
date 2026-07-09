@@ -1,5 +1,5 @@
 import { get } from "@vercel/blob";
-import { ApiError, error, type ApiRequest, type ApiResponse } from "#lib/api";
+import { ApiError, error, type ApiRequest, type ApiResponse } from "../../src/lib/api.js";
 
 function getBlobPath(req: ApiRequest) {
   const rawUrl = req.url ?? "";
