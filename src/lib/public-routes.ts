@@ -1,8 +1,8 @@
 import { eq, desc, asc } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { tableMap, type TableName } from "../db/schema.js";
-import type { ApiRequest, ApiResponse, Handler } from "./api";
-import { json, ApiError } from "./api";
+import type { ApiRequest, ApiResponse, Handler } from "./api.js";
+import { json, ApiError } from "./api.js";
 
 const visibilityColumn: Partial<Record<TableName, string>> = {
   projects: "published",

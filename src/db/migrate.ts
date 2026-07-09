@@ -1,5 +1,5 @@
 import { migrate } from "drizzle-orm/libsql/migrator";
-import { db } from "./client";
+import { db } from "./client.js";
 
 async function main() {
   await migrate(db, { migrationsFolder: "./drizzle" });

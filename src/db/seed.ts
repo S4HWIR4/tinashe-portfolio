@@ -1,5 +1,5 @@
-import { db } from "./client";
-import * as schema from "./schema";
+import { db } from "./client.js";
+import * as schema from "./schema.js";
 
 async function seed() {
   await db

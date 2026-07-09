@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "http";
 import { eq } from "drizzle-orm";
-import { auth } from "./auth";
+import { auth } from "./auth.js";
 import { db } from "../db/client.js";
 import { userRoles, user } from "../db/schema.js";
 import { isAllowedAdminEmail } from "./admin-access.js";
