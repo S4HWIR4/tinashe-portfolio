@@ -18,7 +18,7 @@ const Work = () => {
 
   const title = "Case Studies — Tinashe Marufu";
   const description =
-    "Case studies from Tinashe Marufu: production software shipped for biotech, fintech, logistics, and AI platforms.";
+    "Case studies from Tinashe Marufu: websites, CMS platforms, booking systems, e-learning, and full-stack tools for Zimbabwean organizations.";
 
   useSEO({
     title,
@@ -52,7 +52,7 @@ const Work = () => {
           <CornerStripes corner="tr" className="top-24 right-6" />
           <Sticker emoji="🛠️" label="Shipped" className="absolute top-32 right-10 md:right-24" />
           <div className="container-x relative">
-            <span className="eyebrow mb-6 animate-fade">Case Studies · 2024–2025</span>
+            <span className="eyebrow mb-6 animate-fade">Case Studies - 2024-2026</span>
             <h1 className="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-tight leading-[0.95] max-w-4xl text-balance animate-rise">
               Software that <span className="text-muted-foreground">moved a number</span>.
             </h1>
@@ -69,9 +69,8 @@ const Work = () => {
               {(projects ?? []).map((p) => {
                 const metrics = (p.metrics as unknown as Metric[]) ?? [];
                 return (
-                  <Link
+                  <article
                     key={p.slug}
-                    to={`/work/${p.slug}`}
                     className="reveal group bg-card rounded-sm border border-border overflow-hidden hover:border-[hsl(var(--brand-green))] transition-colors flex flex-col"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
@@ -116,16 +115,31 @@ const Work = () => {
                         </div>
                       )}
 
-                      <div className="mt-auto pt-6 flex items-center justify-between">
-                        <span className="font-mono text-xs uppercase tracking-wider link-arrow group-hover:[color:hsl(var(--brand-green))]">
-                          Read case study <ArrowUpRight className="h-4 w-4" />
-                        </span>
+                      <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <Link
+                            to={`/work/${p.slug}`}
+                            className="font-mono text-xs uppercase tracking-wider link-arrow hover:[color:hsl(var(--brand-green))]"
+                          >
+                            Read case study <ArrowUpRight className="h-4 w-4" />
+                          </Link>
+                          {p.projectUrl && (
+                            <a
+                              href={p.projectUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-mono text-xs uppercase tracking-wider link-arrow text-muted-foreground hover:text-foreground"
+                            >
+                              Visit project <ArrowUpRight className="h-4 w-4" />
+                            </a>
+                          )}
+                        </div>
                         <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                           {p.duration}
                         </span>
                       </div>
                     </div>
-                  </Link>
+                  </article>
                 );
               })}
             </div>

@@ -1,5 +1,6 @@
 import { db } from "./client.js";
 import * as schema from "./schema.js";
+import { inArray } from "drizzle-orm";
 
 async function seed() {
   await db
@@ -148,6 +149,326 @@ async function seed() {
     ])
     .onConflictDoNothing({ target: schema.projects.slug });
 
+  const portfolioProjectSlugs = [
+    "the-design-show",
+    "tech24-group",
+    "central",
+    "cxaz",
+    "cicm",
+    "timb",
+    "presley",
+    "eport",
+  ];
+  const legacyProjectSlugs = ["helix-labs", "parafin", "orbital", "lumen-ai"];
+
+  await db
+    .delete(schema.projects)
+    .where(inArray(schema.projects.slug, [...legacyProjectSlugs, ...portfolioProjectSlugs]));
+
+  await db
+    .insert(schema.projects)
+    .values([
+      {
+        slug: "the-design-show",
+        client: "The Design Show",
+        title: "Property and lifestyle media platform for Zimbabwean design",
+        tagline: "A polished WordPress platform for showcasing architecture, interiors, episodes, sponsors, and events.",
+        summary:
+          "The Design Show needed an online home for a premier Zimbabwean property and lifestyle television show. The platform had to present episodes, design projects, galleries, sponsors, host profiles, and contact paths in a way that felt elegant and easy to maintain.",
+        challenge:
+          "The brief called for a content-rich site that could balance editorial storytelling, visual showcases, sponsor visibility, social media integration, and SEO without becoming hard for the team to update.",
+        outcome:
+          "The final site gives The Design Show a structured, responsive platform for publishing Zimbabwean property design work, promoting episodes and events, featuring sponsors, and keeping future seasons easy to manage through the CMS.",
+        approach: JSON.stringify([
+          "Mapped the content structure around Home, Series, News, Gallery, About, Upcoming Events, testimonials, sponsors, and contact information.",
+          "Designed the experience around strong visuals, video/social integration, and brand consistency with the show's premium positioning.",
+          "Built responsive layouts so audiences could browse episodes, design showcases, and event updates across desktop, tablet, and mobile.",
+          "Kept the platform CMS-friendly so the team can add seasons, exhibits, sponsor updates, and new content without developer support.",
+        ]),
+        services: JSON.stringify(["Website Development", "CMS", "Responsive Design", "SEO"]),
+        stack: JSON.stringify(["WordPress", "PHP", "JavaScript", "HTML", "CSS"]),
+        year: "2024",
+        duration: "Website build",
+        team: "Solo engineer",
+        industry: "Media & Property",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2024/01/Untitled-design-12-300x169.png",
+        projectUrl: "https://thedesignshow.co.zw/",
+        metric: "CMS-ready media platform",
+        metrics: JSON.stringify([
+          { label: "Content sections", value: "7+" },
+          { label: "CMS editing", value: "Enabled" },
+          { label: "Sponsor support", value: "Built in" },
+          { label: "Device support", value: "Responsive" },
+        ]),
+        nextSlug: "tech24-group",
+        published: true,
+        sortOrder: 1,
+      },
+      {
+        slug: "tech24-group",
+        client: "Tech24 Group",
+        title: "Technology solutions website for a Zimbabwean services provider",
+        tagline: "A professional company site built to explain services, introduce the team, and turn visitors into leads.",
+        summary:
+          "Tech24 Group needed a modern online presence for its technology services business. The site had to communicate queue management, contact center solutions, software development capabilities, partnerships, team credibility, and customer success stories.",
+        challenge:
+          "The site needed to feel professional and technology-forward while carrying a lot of business information: services, partners, blog content, legal pages, social channels, sales contacts, and developer contacts.",
+        outcome:
+          "The finished platform gives Tech24 Group a clearer services narrative, structured lead paths, social media integration, and a content foundation for publishing industry insights and success stories.",
+        approach: JSON.stringify([
+          "Structured the site around Home, Meet the Team, Our Partners, Blog, service overviews, contact details, and legal pages.",
+          "Created a modern visual system that matches Tech24 Group's technology focus and existing brand identity.",
+          "Built responsive pages with simple navigation so potential clients can quickly understand the company and make contact.",
+          "Added room for success stories, social links, SEO metadata, and ongoing blog publishing.",
+        ]),
+        services: JSON.stringify(["Website Development", "Brand Implementation", "CMS", "SEO"]),
+        stack: JSON.stringify(["WordPress", "PHP", "JavaScript", "HTML", "CSS"]),
+        year: "2024",
+        duration: "Website build",
+        team: "Solo engineer",
+        industry: "Technology Services",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2024/01/Untitled-design-14-300x169.png",
+        projectUrl: "https://tech24group.com/",
+        metric: "Services site launched",
+        metrics: JSON.stringify([
+          { label: "Service areas", value: "3" },
+          { label: "Lead paths", value: "Multiple" },
+          { label: "Blog-ready", value: "Yes" },
+          { label: "Responsive", value: "Yes" },
+        ]),
+        nextSlug: "central",
+        published: true,
+        sortOrder: 2,
+      },
+      {
+        slug: "central",
+        client: "Central",
+        title: "All-in-one HR, CRM, and ERP platform concept",
+        tagline: "A centralized business platform concept for people, customers, finance, inventory, and operations.",
+        summary:
+          "Central was positioned as a unified platform that brings HR, CRM, and ERP workflows into one operational hub. The project focused on communicating how a modular system can reduce disconnected tools and improve data flow across departments.",
+        challenge:
+          "The platform story needed to make a broad suite of modules feel cohesive: employee lifecycle management, customer relationships, finance, inventory, procurement, supply chain operations, integrations, customization, and data security.",
+        outcome:
+          "The resulting case study presents Central as a flexible, secure, and scalable all-in-one business operations platform for organizations that want better visibility and fewer disconnected systems.",
+        approach: JSON.stringify([
+          "Broke the product narrative into clear modules for HR, CRM, ERP, integration, customization, and security.",
+          "Explained the operational value of a centralized data layer that connects teams and reduces administrative overhead.",
+          "Highlighted self-service, analytics, reporting, procurement, and inventory workflows in plain language.",
+          "Positioned the platform for both small businesses and larger enterprises that need modular extensibility.",
+        ]),
+        services: JSON.stringify(["Product Strategy", "Platform Messaging", "Information Architecture"]),
+        stack: JSON.stringify(["Product Design", "Web Content", "CMS"]),
+        year: "2024",
+        duration: "Platform concept",
+        team: "Solo engineer",
+        industry: "Enterprise Software",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2024/01/central-high-resolution-logo-300x225.png",
+        metric: "HR + CRM + ERP",
+        metrics: JSON.stringify([
+          { label: "Core modules", value: "3" },
+          { label: "Data hub", value: "Centralized" },
+          { label: "Customization", value: "Modular" },
+          { label: "Security", value: "Built in" },
+        ]),
+        nextSlug: "cxaz",
+        published: true,
+        sortOrder: 3,
+      },
+      {
+        slug: "cxaz",
+        client: "CXAZ",
+        title: "Customer experience association resource hub",
+        tagline: "A responsive WordPress platform for CX resources, events, forums, newsletters, and community support.",
+        summary:
+          "CXAZ needed a comprehensive online platform for individuals and organizations in the customer experience industry. The site had to act as a central hub for resources, event listings, discussion, updates, and community engagement.",
+        challenge:
+          "The platform had to organize a large volume of content, stay responsive across devices, support community features, and remain easy for the CXAZ team to manage through WordPress.",
+        outcome:
+          "The CXAZ website launched as a responsive resource and community hub with CMS editing, event listings, forums, newsletter subscription, and a content structure that can grow with the customer experience community.",
+        approach: JSON.stringify([
+          "Implemented a mobile-first responsive design for desktop, tablet, and smartphone visitors.",
+          "Used WordPress as the CMS so the CXAZ team can manage resources, articles, event content, and updates.",
+          "Structured the platform around resource libraries, event listings, forums, and newsletter capture.",
+          "Added search, filtering, and UX decisions that make high-volume content easier to browse.",
+        ]),
+        services: JSON.stringify(["Website Development", "CMS", "Community Features", "Responsive Design"]),
+        stack: JSON.stringify(["WordPress", "PHP", "MySQL", "Bootstrap", "HTML", "CSS", "JavaScript"]),
+        year: "2024",
+        duration: "Website build",
+        team: "Solo engineer",
+        industry: "Customer Experience",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2024/06/Cropped-LOGO-White-300x123.png",
+        projectUrl: "https://cxaz.org",
+        metric: "CX resource hub",
+        metrics: JSON.stringify([
+          { label: "CMS", value: "WordPress" },
+          { label: "Resource library", value: "Built" },
+          { label: "Events", value: "Enabled" },
+          { label: "Forums", value: "Included" },
+        ]),
+        nextSlug: "cicm",
+        published: true,
+        sortOrder: 4,
+      },
+      {
+        slug: "cicm",
+        client: "CICM",
+        title: "Customer management website with e-learning platform",
+        tagline: "A WordPress and Tutor LMS platform for resources, events, courses, and professional learning.",
+        summary:
+          "The Chartered Institute of Customer Management needed a platform for customer management professionals, combining a public resource hub with an integrated e-learning experience. The site had to support articles, events, forums, newsletters, and online courses.",
+        challenge:
+          "The build had to keep the public website and learning experience cohesive while handling user registration, course delivery, video performance, content management, and responsive design.",
+        outcome:
+          "CICM launched a comprehensive website and e-learning platform that expanded access to customer management education, improved content discovery, and gave the organization a scalable hub for community and training.",
+        approach: JSON.stringify([
+          "Built the main website on WordPress so CICM can manage resources, articles, events, and updates directly.",
+          "Integrated Tutor LMS for course creation, student enrollment, progress tracking, and certification workflows.",
+          "Implemented responsive layouts, search/filtering, secure authentication, and a consistent experience across the site and LMS.",
+          "Optimized content delivery and video performance to support smoother online learning experiences.",
+        ]),
+        services: JSON.stringify(["Website Development", "E-Learning", "CMS", "Responsive Design"]),
+        stack: JSON.stringify(["WordPress", "Tutor LMS", "PHP", "MySQL", "Bootstrap", "HTML", "CSS", "JavaScript"]),
+        year: "2024",
+        duration: "Website + LMS",
+        team: "Solo engineer",
+        industry: "Education & Customer Management",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2024/09/CICM_Logo-300x99.png",
+        projectUrl: "https://cicmaglobal.com",
+        metric: "LMS integrated",
+        metrics: JSON.stringify([
+          { label: "CMS", value: "WordPress" },
+          { label: "Learning", value: "Tutor LMS" },
+          { label: "Courses", value: "Enabled" },
+          { label: "Certification", value: "Supported" },
+        ]),
+        nextSlug: "timb",
+        published: true,
+        sortOrder: 5,
+      },
+      {
+        slug: "timb",
+        client: "TIMB",
+        title: "WordPress redesign for a client-managed public website",
+        tagline: "A responsive redesign with cleaner navigation, CMS editing, Elementor templates, and client handover.",
+        summary:
+          "TIMB needed its website redesigned and rebuilt on WordPress so the client could update dynamic content without developer intervention. The project focused on better UI/UX, responsive layouts, content organization, and a maintainable Elementor editing workflow.",
+        challenge:
+          "The existing site needed a clearer structure, improved interface, mobile support, content migration, performance improvements, SEO basics, and a handover process that made ongoing content management realistic for the client.",
+        outcome:
+          "The redesigned TIMB website now has a modern, user-friendly interface, improved navigation, organized content, responsive pages, reusable Elementor components, and a WordPress backend that supports future updates.",
+        approach: JSON.stringify([
+          "Ran discovery and planning to understand client needs, pain points, existing content, and migration priorities.",
+          "Set up WordPress, migrated content, implemented plugins/security measures, and rebuilt layouts with Elementor.",
+          "Improved UI/UX through wireframes, new visual direction, content organization, reusable components, and clearer calls to action.",
+          "Completed cross-browser/device testing, speed and SEO optimization, documentation, and client training.",
+        ]),
+        services: JSON.stringify(["Website Redesign", "WordPress Migration", "CMS", "Client Training"]),
+        stack: JSON.stringify(["WordPress", "Elementor", "PHP", "HTML", "CSS", "JavaScript"]),
+        year: "2024",
+        duration: "Website redesign",
+        team: "Solo engineer",
+        industry: "Public Sector",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2024/09/shy-300x212.jpg",
+        projectUrl: "https://timb.tinashe.co.zw/",
+        metric: "CMS handover complete",
+        metrics: JSON.stringify([
+          { label: "CMS", value: "WordPress" },
+          { label: "Builder", value: "Elementor" },
+          { label: "Delivery phases", value: "8" },
+          { label: "Responsive", value: "Yes" },
+        ]),
+        nextSlug: "presley",
+        published: true,
+        sortOrder: 6,
+      },
+      {
+        slug: "presley",
+        client: "Presley Car Rental",
+        title: "Car rental platform rebuilt from Joomla to custom Next.js",
+        tagline: "A two-phase rebuild that moved from Joomla to WordPress, then to a purpose-built booking platform.",
+        summary:
+          "Presley Car Rental needed to modernize an outdated Joomla site and add advanced rental booking functionality. After a WordPress phase, the project moved to a custom Next.js build to avoid expensive booking plugins and deliver real-time availability, contracts, payments, and admin workflows.",
+        challenge:
+          "The client needed vehicle booking, date selection, availability checks, digital contract signing, secure payments, accounts, mobile-first design, and better performance without taking on costly WordPress plugin subscriptions.",
+        outcome:
+          "The final Next.js platform eliminated more than $500 in annual plugin costs, improved page speed by 75% compared to the original Joomla implementation, added digital contracts and flexible payments, and gave the client a scalable booking system tailored to the Zimbabwean market.",
+        approach: JSON.stringify([
+          "Audited the legacy Joomla site, migrated content to WordPress first, and reassessed the advanced booking requirements against plugin limitations.",
+          "Designed a custom Next.js architecture with data models for vehicles, bookings, users, contracts, locations, and payments.",
+          "Built real-time availability, vehicle filtering, dynamic pricing, booking management, user accounts, admin workflows, and location management.",
+          "Added digital contracts, electronic signature capture, payment options, performance optimization, production deployment, documentation, and client training.",
+        ]),
+        services: JSON.stringify(["Product Engineering", "Platform Migration", "Booking System", "Payments"]),
+        stack: JSON.stringify(["Next.js", "React", "TypeScript", "Vercel", "JWT", "REST APIs"]),
+        year: "2026",
+        duration: "Two-phase rebuild",
+        team: "Solo full-stack engineer",
+        industry: "Mobility & Rentals",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2026/01/304991355_503052861827022_7563883325282195652_n-300x300.jpg",
+        projectUrl: "https://presley.co.zw",
+        metric: "$500+/yr saved",
+        metrics: JSON.stringify([
+          { label: "Plugin savings", value: "$500+/yr" },
+          { label: "Joomla speed lift", value: "+75%" },
+          { label: "WordPress speed lift", value: "+60%" },
+          { label: "Contracts", value: "Digital" },
+        ]),
+        nextSlug: "eport",
+        published: true,
+        sortOrder: 7,
+      },
+      {
+        slug: "eport",
+        client: "Eport",
+        title: "Full-stack asset management system with role-based workflows",
+        tagline: "A production-ready Next.js asset manager with PostgreSQL, RBAC, analytics, audit trails, and CI/CD.",
+        summary:
+          "Eport's technical assessment required a web-based asset management system with Admin and User roles, persistent asset data, PostgreSQL storage, GitHub deployment, and creative enhancements beyond the base requirements.",
+        challenge:
+          "The application needed clean role separation, secure authentication, full CRUD for users, categories, departments and assets, data validation, responsive UI, deployment automation, and enough polish to demonstrate production-quality engineering under deadline pressure.",
+        outcome:
+          "The delivered system exceeded the base brief with analytics dashboards, depreciation tracking, audit trails, advanced search, notifications, assignment tracking, comprehensive validation, and automated Vercel/Supabase deployment.",
+        approach: JSON.stringify([
+          "Designed the PostgreSQL schema for users, asset categories, departments, and assets with relationships, indexes, and Row Level Security policies.",
+          "Implemented JWT authentication, bcrypt password hashing, protected routes, role-based authorization, and session persistence.",
+          "Built Admin and User dashboards with filtered workflows for user management, category management, department management, asset creation, editing, viewing, and deletion.",
+          "Added analytics, depreciation tracking, audit logs, search/filtering, notifications, assignment tracking, responsive UI, tests, documentation, and CI/CD deployment.",
+        ]),
+        services: JSON.stringify(["Full-Stack Development", "Database Design", "Authentication", "Deployment"]),
+        stack: JSON.stringify([
+          "Next.js 14",
+          "React 18",
+          "TypeScript",
+          "Tailwind CSS",
+          "PostgreSQL",
+          "Supabase",
+          "Vercel",
+          "Zod",
+          "JWT",
+          "bcrypt",
+        ]),
+        year: "2026",
+        duration: "Full-stack sprint",
+        team: "Solo full-stack engineer",
+        industry: "Asset Management",
+        coverImage: "https://tinashe.co.zw/wp-content/uploads/2026/01/eport-logo-300x111.webp",
+        projectUrl: "https://eport-asset-manager-beta.vercel.app/login",
+        metric: "RBAC asset system",
+        metrics: JSON.stringify([
+          { label: "Roles", value: "2" },
+          { label: "Core tables", value: "4" },
+          { label: "CI/CD", value: "Vercel" },
+          { label: "Type safety", value: "Full TS" },
+        ]),
+        nextSlug: "the-design-show",
+        published: true,
+        sortOrder: 8,
+      },
+    ])
+    .onConflictDoNothing({ target: schema.projects.slug });
+
   await db
     .insert(schema.packages)
     .values([
@@ -229,6 +550,79 @@ async function seed() {
       },
     ])
     .onConflictDoNothing({ target: schema.packages.slug });
+
+  await db.delete(schema.serviceAreas).where(
+    inArray(schema.serviceAreas.name, [
+      "Product Engineering",
+      "AI Integration",
+      "Cloud & Platform",
+      "Modernisation",
+      "Full-Stack Web Development",
+      "Technical Mentorship",
+    ])
+  );
+  await db.delete(schema.processSteps).where(
+    inArray(schema.processSteps.title, [
+      "Discovery call",
+      "Technical brief",
+      "Build sprints",
+      "Review & QA",
+      "Deploy & handover",
+    ])
+  );
+  await db.delete(schema.experiences).where(
+    inArray(schema.experiences.role, [
+      "Senior Software Engineer",
+      "Full-Stack Developer",
+      "Software Developer",
+    ])
+  );
+  await db.delete(schema.education).where(
+    inArray(schema.education.qualification, [
+      "BSc Computer Science",
+      "AWS Solutions Architect Associate",
+    ])
+  );
+  await db.delete(schema.certifications).where(
+    inArray(schema.certifications.title, [
+      "AWS Solutions Architect – Associate",
+      "Professional Scrum Master I",
+      "Google Cloud Associate Engineer",
+    ])
+  );
+  await db.delete(schema.aboutHighlights).where(
+    inArray(schema.aboutHighlights.label, [
+      "Full-Stack Web Development",
+      "AI-Assisted Engineering",
+      "Systems & Cloud Deployment",
+      "Technical Mentorship",
+    ])
+  );
+  await db.delete(schema.testimonials).where(
+    inArray(schema.testimonials.author, [
+      "Amara Kone",
+      "Sarah Mitchell",
+      "James Osei",
+    ])
+  );
+  await db.delete(schema.trustedBrands).where(
+    inArray(schema.trustedBrands.name, [
+      "Helix Labs",
+      "Parafin",
+      "Orbital",
+      "Lumen AI",
+      "TechZim",
+      "Sasai Fintech",
+      "The Design Show",
+      "Tech24 Group",
+      "Central",
+      "CXAZ",
+      "CICM",
+      "TIMB",
+      "Presley Car Rental",
+      "Eport",
+    ])
+  );
 
   await db
     .insert(schema.serviceAreas)
@@ -499,12 +893,14 @@ async function seed() {
   await db
     .insert(schema.trustedBrands)
     .values([
-      { name: "Helix Labs", sortOrder: 1, visible: true },
-      { name: "Parafin", sortOrder: 2, visible: true },
-      { name: "Orbital", sortOrder: 3, visible: true },
-      { name: "Lumen AI", sortOrder: 4, visible: true },
-      { name: "TechZim", sortOrder: 5, visible: true },
-      { name: "Sasai Fintech", sortOrder: 6, visible: true },
+      { name: "The Design Show", sortOrder: 1, visible: true },
+      { name: "Tech24 Group", sortOrder: 2, visible: true },
+      { name: "Central", sortOrder: 3, visible: true },
+      { name: "CXAZ", sortOrder: 4, visible: true },
+      { name: "CICM", sortOrder: 5, visible: true },
+      { name: "TIMB", sortOrder: 6, visible: true },
+      { name: "Presley Car Rental", sortOrder: 7, visible: true },
+      { name: "Eport", sortOrder: 8, visible: true },
     ])
     .onConflictDoNothing();
 
@@ -618,6 +1014,23 @@ async function seed() {
           email: "tinashe@mudenga.dev",
           phone: "",
           location: "Harare, Zimbabwe",
+        }),
+      },
+      {
+        key: "footer",
+        value: JSON.stringify({
+          tagline: "Software engineer crafting cutting-edge solutions.",
+          copyright_name: "Tinashe Marufu",
+          privacy_url: "",
+          terms_url: "",
+        }),
+      },
+      {
+        key: "seo",
+        value: JSON.stringify({
+          title: "Tinashe Marufu — Software Engineer · Harare, Zimbabwe",
+          description:
+            "Tinashe Marufu — software engineer based in Harare, Zimbabwe. Building production web, mobile, and AI systems for ambitious teams.",
         }),
       },
     ])

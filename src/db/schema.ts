@@ -193,6 +193,7 @@ export const projects = sqliteTable(
     team: text("team"),
     industry: text("industry"),
     coverImage: text("cover_image"),
+    projectUrl: text("project_url"),
     metric: text("metric"),
     metrics: text("metrics").default("{}"),
     quoteText: text("quote_text"),

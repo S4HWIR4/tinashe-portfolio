@@ -83,13 +83,13 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
   return (
     <section
       id="contact"
-      className={`hairline border-t border-border ${compact ? "py-16" : "py-24 md:py-32"} relative overflow-hidden`}
+      className={`hairline border-t border-border ${compact ? "py-14" : "py-20 md:py-24"} relative overflow-hidden`}
     >
       <div className="absolute inset-0 bg-grid bg-grid-fade pointer-events-none opacity-60" />
       <CornerStripes corner="bl" className="bottom-6 left-6" />
 
-      <div className="relative w-[90%] md:w-[80%] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[60fr_40fr] rounded-sm overflow-hidden border border-border">
+      <div className="container-x relative">
+        <div className="grid grid-cols-1 overflow-hidden rounded-sm border border-border lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_480px]">
 
           {/* Mobile image banner */}
           <div className="lg:hidden relative h-56 w-full">
@@ -104,16 +104,16 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
           </div>
 
           {/* Form column */}
-          <div className={`${compact ? "p-6" : "p-7 md:p-10 lg:p-14"} relative`}>
+          <div className={`${compact ? "p-6" : "p-6 md:p-8 lg:p-10"} relative`}>
             <Sticker emoji="👋" label="Say hi" variant="green" className="absolute top-6 right-6 hidden md:flex" />
 
             <span className="eyebrow mb-6">{cta?.eyebrow ?? "Get in touch"}</span>
-            <h2 className="mt-6 font-display text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[0.95] text-balance">
+            <h2 className="mt-5 font-display text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-[0.98] text-balance">
               {cta?.heading_top ?? "Got something"}
               <br />
               {cta?.heading_bottom ?? "to build?"}
             </h2>
-            <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-5 text-sm md:text-base text-muted-foreground leading-relaxed">
               {cta?.subtitle ??
                 "Tell me what you're working on. I'll reply within one business day with an honest take on whether I'm the right fit — and if I am, a short plan."}
             </p>
@@ -124,7 +124,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
                 <p className="text-sm font-medium">Got it — I'll be in touch within one business day.</p>
               </div>
             ) : (
-              <div className="mt-8 grid gap-3 w-full">
+              <div className="mt-7 grid gap-3 w-full">
                 {/* Honeypot */}
                 <input
                   ref={honeypotRef}
@@ -142,14 +142,14 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
                     placeholder="Your name (optional)"
                     value={form.name}
                     onChange={set("name")}
-                    className="h-12 rounded-sm border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground transition"
+                    className="h-11 rounded-sm border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground transition"
                   />
                   <input
                     type="text"
                     placeholder="Company (optional)"
                     value={form.company}
                     onChange={set("company")}
-                    className="h-12 rounded-sm border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground transition"
+                    className="h-11 rounded-sm border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground transition"
                   />
                 </div>
                 <input
@@ -157,7 +157,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
                   placeholder="you@company.com *"
                   value={form.email}
                   onChange={set("email")}
-                  className="h-12 rounded-sm border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground transition"
+                  className="h-11 rounded-sm border border-border bg-background px-4 font-mono text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:border-foreground transition"
                 />
                 <textarea
                   rows={4}
@@ -180,7 +180,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
               </div>
             )}
 
-            <div className="mt-10 grid sm:grid-cols-3 gap-6 pt-8 border-t border-border">
+            <div className="mt-8 grid sm:grid-cols-3 gap-5 pt-6 border-t border-border">
               <div>
                 <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">Email</div>
                 <a href={`mailto:${contact?.email ?? "tinashe@mudenga.dev"}`} className="text-sm font-medium hover:text-accent transition-colors">
@@ -203,7 +203,7 @@ export const CTA = ({ source = "cta", compact = false }: CTAProps) => {
           </div>
 
           {/* Image column — desktop only */}
-          <div className="hidden lg:block relative">
+          <div className="hidden lg:block relative min-h-[520px]">
             <img
               src={CONTACT_IMAGE_DESKTOP}
               alt="Get in touch"

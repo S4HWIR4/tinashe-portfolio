@@ -15,14 +15,22 @@ export type ApiResponse = ServerResponse;
 
 export type Handler = (req: ApiRequest, res: ApiResponse) => Promise<void> | void;
 
+const NO_STORE_CACHE_CONTROL = "no-store, max-age=0";
+
 export function json(res: ApiResponse, data: unknown, status = 200) {
   res.statusCode = status;
+  if (!res.hasHeader("Cache-Control")) {
+    res.setHeader("Cache-Control", NO_STORE_CACHE_CONTROL);
+  }
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(data));
 }
 
 export function error(res: ApiResponse, message: string, status = 500) {
   res.statusCode = status;
+  if (!res.hasHeader("Cache-Control")) {
+    res.setHeader("Cache-Control", NO_STORE_CACHE_CONTROL);
+  }
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify({ error: message }));
 }

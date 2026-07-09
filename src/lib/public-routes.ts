@@ -8,9 +8,9 @@ const visibilityColumn: Partial<Record<TableName, string>> = {
   projects: "published",
 };
 
-// Public content is admin-edited and changes rarely — let Vercel's CDN absorb
-// repeat traffic instead of hitting the database on every page view.
-export const PUBLIC_CACHE_CONTROL = "public, s-maxage=300, stale-while-revalidate=3600";
+// Admin edits should be visible immediately after save, including after a hard
+// reload on deployed builds.
+export const PUBLIC_CACHE_CONTROL = "no-store, max-age=0";
 
 export function createListHandler(tableName: TableName): Handler {
   return async (_req: ApiRequest, res: ApiResponse) => {

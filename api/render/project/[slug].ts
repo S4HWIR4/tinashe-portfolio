@@ -76,6 +76,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           author: { "@type": "Person", name: "Tinashe Marufu", url: "https://tinashe.co.zw/" },
           publisher: { "@type": "Person", name: "Tinashe Marufu" },
           mainEntityOfPage: canonical,
+          url: project.projectUrl ?? canonical,
         },
       ],
       bodyHeading: `${project.client} — ${project.title}`,

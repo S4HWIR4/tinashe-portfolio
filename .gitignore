@@ -28,3 +28,7 @@ src/db/*.js
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
+nul

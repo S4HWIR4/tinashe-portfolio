@@ -103,12 +103,16 @@ export const ImageUpload = ({ value, onChange, folder = "uploads" }: Props) => {
 
       {/* URL fallback */}
       <input
-        type="url"
+        type="text"
+        inputMode="url"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Or paste an image URL…"
+        placeholder="Optional: paste an image URL..."
         className="h-9 w-full rounded-sm border border-border bg-background px-3 text-xs font-mono text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20"
       />
+      <p className="text-[11px] text-muted-foreground">
+        Uploading a file fills this automatically. You can leave it empty.
+      </p>
 
       {error && (
         <p className="text-xs text-destructive">{error}</p>

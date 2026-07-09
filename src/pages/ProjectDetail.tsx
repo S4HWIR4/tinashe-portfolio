@@ -108,6 +108,17 @@ const ProjectDetail = () => {
             <p className="mt-6 font-display text-2xl md:text-3xl text-muted-foreground tracking-tight leading-tight max-w-3xl animate-rise" style={{ animationDelay: "120ms" }}>
               {project.tagline}
             </p>
+            {project.projectUrl && (
+              <a
+                href={project.projectUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-sm border border-border bg-background/80 px-4 py-2 font-mono text-xs uppercase tracking-wider text-foreground backdrop-blur transition-colors hover:border-accent hover:text-accent animate-rise"
+                style={{ animationDelay: "180ms" }}
+              >
+                Visit live project <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </section>
 
@@ -141,6 +152,19 @@ const ProjectDetail = () => {
                 <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Duration</div>
                 <div className="text-sm">{project.duration}</div>
               </div>
+              {project.projectUrl && (
+                <div className="reveal">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Project link</div>
+                  <a
+                    href={project.projectUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-arrow text-sm font-medium"
+                  >
+                    Open live project <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
               <div className="reveal">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Services</div>
                 <ul className="space-y-1.5">

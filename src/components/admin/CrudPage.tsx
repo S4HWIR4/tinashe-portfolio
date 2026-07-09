@@ -40,7 +40,7 @@ export const CrudPage = ({ config }: { config: CrudConfig }) => {
   const list = useQuery({
     queryKey: [config.table],
     queryFn: async () => {
-      const res = await fetch(`/api/admin/${config.table}`);
+      const res = await fetch(`/api/admin/${config.table}`, { cache: "no-store" });
       if (!res.ok) throw new Error(await res.text());
       return res.json() as Promise<Record<string, unknown>[]>;
     },
@@ -256,6 +256,7 @@ const EditDrawer = ({
           </button>
         </div>
         <form
+          noValidate
           className="p-5 space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
@@ -307,7 +308,9 @@ const EditDrawer = ({
                 />
               ) : (
                 <input
-                  type={f.type === "url" ? "url" : "text"}
+                  type="text"
+                  inputMode={f.type === "url" ? "url" : undefined}
+                  autoComplete={f.type === "url" ? "url" : undefined}
                   value={(form[f.name] as string) ?? ""}
                   onChange={(e) => update(f.name, e.target.value)}
                   placeholder={f.placeholder}

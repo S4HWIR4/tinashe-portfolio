@@ -97,7 +97,10 @@ export const Hero = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative animate-rise" style={{ animationDelay: "240ms" }}>
+            <div
+              className="relative mx-auto w-full max-w-[360px] animate-rise lg:ml-auto lg:max-w-[380px]"
+              style={{ animationDelay: "240ms" }}
+            >
               <Sticker emoji="☕" label="Fueled by coffee" className="absolute -top-5 -left-4 z-10" />
               <Sticker emoji="🚀" label="Ships Fridays" variant="green" className="absolute -bottom-6 -left-6 z-10" />
               {/* Editor / terminal window */}
@@ -122,7 +125,7 @@ export const Hero = () => {
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
-                      className="w-full h-auto object-cover aspect-[4/5]"
+                      className="block h-auto w-full object-contain"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                   </div>

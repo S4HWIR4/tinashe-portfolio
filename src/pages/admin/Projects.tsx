@@ -12,6 +12,7 @@ const AdminProjects = () => (
         { name: "industry", label: "Industry" },
         { name: "year", label: "Year" },
         { name: "metric", label: "Headline metric" },
+        { name: "project_url", label: "Live URL" },
         { name: "published", label: "Published" },
       ],
       fields: [
@@ -35,6 +36,7 @@ const AdminProjects = () => (
         { name: "quote_role", label: "Quote role" },
         { name: "next_slug", label: "Next case study slug" },
         { name: "cover_image", label: "Cover Image", type: "image", folder: "projects" },
+        { name: "project_url", label: "Live project URL (optional)", type: "url", placeholder: "https://example.com" },
         { name: "published", label: "Published", type: "boolean" },
       ],
       defaultValues: { published: true, metrics: [] },

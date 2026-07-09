@@ -4,6 +4,7 @@ import { tableMap, adminTables, type TableName, siteSettings, inquiries, userRol
 import { requireAdmin, json, ApiError, readBody, type ApiRequest, type ApiResponse } from "./api.js";
 import { parseJsonFields } from "./public-routes.js";
 import { PRIMARY_ADMIN_EMAIL } from "./admin-access.js";
+import { getDefaultSiteSetting } from "./site-settings.js";
 
 const jsonColumns = ["features", "outcomes", "approach", "services", "stack", "metrics"];
 
@@ -153,7 +154,13 @@ export async function getSetting(req: ApiRequest, res: ApiResponse) {
   if (!key) throw new ApiError("Key required", 400);
 
   const [setting] = await db.select().from(siteSettings).where(eq(siteSettings.key, key)).limit(1);
-  if (!setting) throw new ApiError("Not found", 404);
+  if (!setting) {
+    const defaultValue = getDefaultSiteSetting(key);
+    if (!defaultValue) throw new ApiError("Not found", 404);
+    json(res, { key, value: defaultValue, updatedAt: null });
+    return;
+  }
+
   json(res, parseJsonFields([setting])[0]);
 }
 

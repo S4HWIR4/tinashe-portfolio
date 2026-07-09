@@ -1,4 +1,5 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks); writes public/sitemap.xml.
+import "dotenv/config";
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { drizzle } from "drizzle-orm/libsql";

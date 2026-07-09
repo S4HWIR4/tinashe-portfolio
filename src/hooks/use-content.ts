@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 const api = {
   get: async <T>(path: string): Promise<T> => {
-    const res = await fetch(`/api${path}`);
+    const res = await fetch(`/api${path}`, { cache: "no-store" });
     if (!res.ok) throw new Error(await res.text());
     return res.json();
   },
@@ -27,6 +27,7 @@ export type Project = {
   team?: string | null;
   industry?: string | null;
   coverImage?: string | null;
+  projectUrl?: string | null;
   metric?: string | null;
   metrics?: ProjectMetric[];
   quoteText?: string | null;

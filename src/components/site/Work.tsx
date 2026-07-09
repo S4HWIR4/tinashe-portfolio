@@ -27,10 +27,7 @@ export const Work = () => {
         </div>
 
         {lead && (
-          <Link
-            to={`/work/${lead.slug}`}
-            className="reveal group grid lg:grid-cols-12 gap-6 lg:gap-10 mb-12 rounded-sm border border-border overflow-hidden bg-card hover:border-accent/60 transition-colors"
-          >
+          <article className="reveal group grid lg:grid-cols-12 gap-6 lg:gap-10 mb-12 rounded-sm border border-border overflow-hidden bg-card hover:border-accent/60 transition-colors">
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden">
               {lead.coverImage ? (
                 <img
@@ -57,21 +54,32 @@ export const Work = () => {
                 </div>
                 <p className="text-muted-foreground leading-relaxed">{lead.title}</p>
               </div>
-              <div className="mt-8 flex items-center justify-between pt-6 border-t border-border">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-border">
                 <span className="font-mono text-xs text-accent">{lead.metric}</span>
-                <span className="link-arrow font-mono text-xs uppercase tracking-wider">
-                  View case study <ArrowUpRight className="h-4 w-4" />
-                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link to={`/work/${lead.slug}`} className="link-arrow font-mono text-xs uppercase tracking-wider">
+                    Case study <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  {lead.projectUrl && (
+                    <a
+                      href={lead.projectUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="link-arrow font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground"
+                    >
+                      Visit project <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </Link>
+          </article>
         )}
 
         <div className="grid md:grid-cols-3 gap-6">
           {rest.map((p) => (
-            <Link
+            <article
               key={p.slug}
-              to={`/work/${p.slug}`}
               className="reveal group rounded-sm border border-border overflow-hidden bg-card hover:border-accent/60 transition-colors flex flex-col"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -97,12 +105,26 @@ export const Work = () => {
                 <p className="text-sm text-muted-foreground leading-snug line-clamp-2 flex-1">
                   {p.title}
                 </p>
-                <div className="mt-4 flex items-center justify-between pt-4 border-t border-border">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
                   <span className="font-mono text-[10px] text-accent">{p.metric}</span>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                  <div className="flex items-center gap-3">
+                    <Link to={`/work/${p.slug}`} className="link-arrow font-mono text-[10px] uppercase tracking-wider">
+                      Case study <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    {p.projectUrl && (
+                      <a
+                        href={p.projectUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-arrow font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground"
+                      >
+                        Visit <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </div>
