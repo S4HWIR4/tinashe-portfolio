@@ -3,6 +3,7 @@ import { db } from "../db/client.js";
 import { tableMap, type TableName } from "../db/schema.js";
 import type { ApiRequest, ApiResponse, Handler } from "./api.js";
 import { json, ApiError } from "./api.js";
+import { normalizeBlobProxyUrl } from "./blob.js";
 
 const visibilityColumn: Partial<Record<TableName, string>> = {
   projects: "published",
@@ -77,6 +78,24 @@ export function parseJsonFields(rows: Record<string, unknown>[]): Record<string,
         }
       }
     }
-    return parsed;
+    return normalizeOutputValue(parsed) as Record<string, unknown>;
   });
+}
+
+function normalizeOutputValue(value: unknown): unknown {
+  if (typeof value === "string") {
+    return normalizeBlobProxyUrl(value);
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(normalizeOutputValue);
+  }
+
+  if (value instanceof Date || value === null || typeof value !== "object") {
+    return value;
+  }
+
+  return Object.fromEntries(
+    Object.entries(value as Record<string, unknown>).map(([key, nested]) => [key, normalizeOutputValue(nested)])
+  );
 }

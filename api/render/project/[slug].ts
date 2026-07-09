@@ -3,6 +3,7 @@ import { db } from "../../../src/db/client.js";
 import { tableMap } from "../../../src/db/schema.js";
 import { renderHtmlDocument } from "../../../src/lib/render-html.js";
 import { PUBLIC_CACHE_CONTROL } from "../../../src/lib/public-routes.js";
+import { normalizeBlobProxyUrl } from "../../../src/lib/blob.js";
 import type { ApiRequest, ApiResponse } from "../../../src/lib/api.js";
 
 function extractSlug(url?: string): string | null {
@@ -53,6 +54,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const canonical = `https://tinashe.co.zw/work/${project.slug}`;
   const description =
     project.summary ?? project.tagline ?? `${project.client} case study by Tinashe Marufu.`;
+  const coverImage = project.coverImage ? normalizeBlobProxyUrl(project.coverImage) : project.coverImage;
 
   res.setHeader("Cache-Control", PUBLIC_CACHE_CONTROL);
   res.end(
@@ -60,7 +62,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       title: `${project.client} — Case Study · Tinashe Marufu`,
       description,
       canonical,
-      image: project.coverImage,
+      image: coverImage,
       imageAlt: `${project.client} case study cover`,
       type: "article",
       jsonLd: [
@@ -69,8 +71,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           "@type": "Article",
           headline: `${project.client} — ${project.title}`,
           description,
-          image: project.coverImage
-            ? new URL(project.coverImage, "https://tinashe.co.zw").toString()
+          image: coverImage
+            ? new URL(coverImage, "https://tinashe.co.zw").toString()
             : "https://tinashe.co.zw/og-image.jpg",
           dateModified: project.updatedAt,
           author: { "@type": "Person", name: "Tinashe Marufu", url: "https://tinashe.co.zw/" },

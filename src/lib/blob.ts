@@ -1,7 +1,7 @@
 import { del, put } from "@vercel/blob";
 
 function toBlobProxyUrl(pathname: string) {
-  return `/api/blob/${pathname}`;
+  return `/api/blob/${encodeURIComponent(pathname)}`;
 }
 
 function extractBlobPath(url: string) {
@@ -48,4 +48,10 @@ export async function deleteImage(url: string) {
   await del(pathname);
 }
 
-export { extractBlobPath, toBlobProxyUrl };
+function normalizeBlobProxyUrl(url: string) {
+  if (!url.startsWith("/api/blob/")) return url;
+  const pathname = extractBlobPath(url);
+  return pathname ? toBlobProxyUrl(pathname) : url;
+}
+
+export { extractBlobPath, normalizeBlobProxyUrl, toBlobProxyUrl };
