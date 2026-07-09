@@ -1,5 +1,5 @@
-import { methodRouter } from "../../../src/lib/api.ts";
-import { updateInquiryStatus, deleteInquiry } from "../../../src/lib/admin-routes.ts";
+import { methodRouter } from "@/lib/api";
+import { updateInquiryStatus, deleteInquiry } from "@/lib/admin-routes";
 
 export default methodRouter({
   PATCH: updateInquiryStatus,

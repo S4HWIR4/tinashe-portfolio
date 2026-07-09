@@ -1,4 +1,4 @@
-import { methodRouter, getSession, json, ApiError, ensureAdminRole, type ApiRequest, type ApiResponse } from "../../src/lib/api.ts";
+import { methodRouter, getSession, json, ApiError, ensureAdminRole, type ApiRequest, type ApiResponse } from "@/lib/api";
 
 async function me(req: ApiRequest, res: ApiResponse) {
   const session = await getSession(req);

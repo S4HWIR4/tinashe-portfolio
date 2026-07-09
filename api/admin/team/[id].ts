@@ -1,5 +1,5 @@
-import { methodRouter } from "../../../src/lib/api.ts";
-import { revokeAdmin } from "../../../src/lib/admin-routes.ts";
+import { methodRouter } from "@/lib/api";
+import { revokeAdmin } from "@/lib/admin-routes";
 
 export default methodRouter({
   DELETE: revokeAdmin,

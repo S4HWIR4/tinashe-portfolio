@@ -1,5 +1,5 @@
-import { methodRouter } from "../../src/lib/api.ts";
-import { listInquiries } from "../../src/lib/admin-routes.ts";
+import { methodRouter } from "@/lib/api";
+import { listInquiries } from "@/lib/admin-routes";
 
 export default methodRouter({
   GET: listInquiries,

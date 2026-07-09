@@ -1,5 +1,5 @@
-import { methodRouter } from "../../src/lib/api.ts";
-import { createProjectBySlugHandler } from "../../src/lib/public-routes.ts";
+import { methodRouter } from "@/lib/api";
+import { createProjectBySlugHandler } from "@/lib/public-routes";
 
 export default methodRouter({
   GET: createProjectBySlugHandler(),

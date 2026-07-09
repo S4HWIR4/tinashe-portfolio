@@ -1,5 +1,5 @@
-import { methodRouter } from "../../../../src/lib/api.ts";
-import { toggleVisible } from "../../../../src/lib/admin-routes.ts";
+import { methodRouter } from "@/lib/api";
+import { toggleVisible } from "@/lib/admin-routes";
 
 export default methodRouter({
   PATCH: toggleVisible,

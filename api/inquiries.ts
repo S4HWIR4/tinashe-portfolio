@@ -1,7 +1,7 @@
 import { and, desc, eq, gte } from "drizzle-orm";
-import { methodRouter, readBody, json, ApiError, type ApiRequest, type ApiResponse } from "../src/lib/api.ts";
-import { db } from "../src/db/client.ts";
-import { inquiries } from "../src/db/schema.ts";
+import { methodRouter, readBody, json, ApiError, type ApiRequest, type ApiResponse } from "@/lib/api";
+import { db } from "@/db/client";
+import { inquiries } from "@/db/schema";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_MESSAGE_LENGTH = 10;

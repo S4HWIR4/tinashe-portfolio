@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "http";
-import { auth } from "../../src/lib/auth.ts";
+import { auth } from "@/lib/auth";
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const protocol = process.env.VERCEL ? "https" : "http";

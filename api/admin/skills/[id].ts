@@ -1,5 +1,5 @@
-import { methodRouter } from "../../../src/lib/api.ts";
-import { getRecord, updateRecord, deleteRecord } from "../../../src/lib/admin-routes.ts";
+import { methodRouter } from "@/lib/api";
+import { getRecord, updateRecord, deleteRecord } from "@/lib/admin-routes";
 
 export default methodRouter({
   GET: getRecord,

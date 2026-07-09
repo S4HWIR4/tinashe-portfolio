@@ -1,9 +1,9 @@
 import { eq } from "drizzle-orm";
-import { db } from "../../../src/db/client.ts";
-import { tableMap } from "../../../src/db/schema.ts";
-import { renderHtmlDocument } from "../../../src/lib/render-html.ts";
-import { PUBLIC_CACHE_CONTROL } from "../../../src/lib/public-routes.ts";
-import type { ApiRequest, ApiResponse } from "../../../src/lib/api.ts";
+import { db } from "@/db/client";
+import { tableMap } from "@/db/schema";
+import { renderHtmlDocument } from "@/lib/render-html";
+import { PUBLIC_CACHE_CONTROL } from "@/lib/public-routes";
+import type { ApiRequest, ApiResponse } from "@/lib/api";
 
 function extractSlug(url?: string): string | null {
   if (!url) return null;
