@@ -1,5 +1,5 @@
-import { methodRouter } from "@/lib/api";
-import { listTable, createRecord } from "@/lib/admin-routes";
+import { methodRouter } from "#lib/api";
+import { listTable, createRecord } from "#lib/admin-routes";
 
 export default methodRouter({
   GET: listTable,

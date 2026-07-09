@@ -1,9 +1,9 @@
 import type { IncomingMessage, ServerResponse } from "http";
 import { eq } from "drizzle-orm";
 import { auth } from "./auth";
-import { db } from "@/db/client";
-import { userRoles, user } from "@/db/schema";
-import { isAllowedAdminEmail } from "@/lib/admin-access";
+import { db } from "#db/client";
+import { userRoles, user } from "#db/schema";
+import { isAllowedAdminEmail } from "#lib/admin-access";
 
 export type ApiRequest = IncomingMessage & {
   query: Record<string, string | string[]>;

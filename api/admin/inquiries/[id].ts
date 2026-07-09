@@ -1,5 +1,5 @@
-import { methodRouter } from "@/lib/api";
-import { updateInquiryStatus, deleteInquiry } from "@/lib/admin-routes";
+import { methodRouter } from "#lib/api";
+import { updateInquiryStatus, deleteInquiry } from "#lib/admin-routes";
 
 export default methodRouter({
   PATCH: updateInquiryStatus,

@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*",
+    "#db/*": "./src/db/*"
+  },
   "scripts": {
     "predev": "npm run db:migrate && npx tsx scripts/generate-sitemap.ts",
     "dev": "vite",

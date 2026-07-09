@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
-import { methodRouter, json, ApiError, type ApiRequest, type ApiResponse } from "@/lib/api";
-import { db } from "@/db/client";
-import { siteSettings } from "@/db/schema";
-import { parseJsonFields, PUBLIC_CACHE_CONTROL } from "@/lib/public-routes";
+import { methodRouter, json, ApiError, type ApiRequest, type ApiResponse } from "#lib/api";
+import { db } from "#db/client";
+import { siteSettings } from "#db/schema";
+import { parseJsonFields, PUBLIC_CACHE_CONTROL } from "#lib/public-routes";
 
 const sensitiveKeys = new Set([
   "contact_private",

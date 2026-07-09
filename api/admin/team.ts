@@ -1,5 +1,5 @@
-import { methodRouter } from "@/lib/api";
-import { listAdmins, grantAdmin } from "@/lib/admin-routes";
+import { methodRouter } from "#lib/api";
+import { listAdmins, grantAdmin } from "#lib/admin-routes";
 
 export default methodRouter({
   GET: listAdmins,

@@ -1,5 +1,5 @@
-import { methodRouter, ApiError, requireAdmin, type ApiRequest, type ApiResponse, json } from "@/lib/api";
-import { uploadImage } from "@/lib/blob";
+import { methodRouter, ApiError, requireAdmin, type ApiRequest, type ApiResponse, json } from "#lib/api";
+import { uploadImage } from "#lib/blob";
 
 const MAX_UPLOAD_SIZE = 5 * 1024 * 1024;
 
