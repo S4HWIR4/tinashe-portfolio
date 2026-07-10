@@ -35,7 +35,7 @@ const NAV = [
   { to: "/admin/packages", label: "Packages", icon: Tag },
   { to: "/admin/services", label: "Services", icon: Layers },
   { to: "/admin/process", label: "Process", icon: Workflow },
-  { to: "/admin/testimonials", label: "Voices", icon: Quote },
+  { to: "/admin/testimonials", label: "References", icon: Quote },
   { to: "/admin/brands", label: "Trusted Brands", icon: Building2 },
   { to: "/admin/team-members", label: "Team", icon: Users },
   { divider: true, label: "About me" },

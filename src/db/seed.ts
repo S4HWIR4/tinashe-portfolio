@@ -603,6 +603,13 @@ async function seed() {
       "Amara Kone",
       "Sarah Mitchell",
       "James Osei",
+      "The Design Show",
+      "Tech24 Group",
+      "CXAZ",
+      "CICM",
+      "TIMB",
+      "Presley Car Rental",
+      "Eport",
     ])
   );
   await db.delete(schema.trustedBrands).where(
@@ -858,33 +865,73 @@ async function seed() {
     .insert(schema.testimonials)
     .values([
       {
-        author: "Amara Kone",
-        role: "CTO",
-        company: "Helix Labs",
+        author: "The Design Show",
+        role: "Property & lifestyle media platform",
+        company: "Zimbabwe",
         quote:
-          "Mudenga moved faster than any vendor we've worked with — and they shipped code we still extend two years later.",
+          "CMS-ready media platform for Zimbabwean property and design storytelling, with episode, gallery, event, sponsor, and contact structures.",
         featured: true,
         sortOrder: 1,
         visible: true,
       },
       {
-        author: "Sarah Mitchell",
-        role: "Head of Product",
-        company: "Parafin",
+        author: "Tech24 Group",
+        role: "Technology services website",
+        company: "Zimbabwe",
         quote:
-          "Tinashe has an exceptional ability to understand a business problem and translate it into a technical solution that actually works in production.",
+          "Service-led company website for queue management, contact-center solutions, software development, partners, team profiles, blog publishing, and lead capture.",
         featured: false,
         sortOrder: 2,
         visible: true,
       },
       {
-        author: "James Osei",
-        role: "CEO",
-        company: "Orbital",
+        author: "CXAZ",
+        role: "Customer experience resource hub",
+        company: "Zimbabwe",
         quote:
-          "We've worked with bigger agencies and none of them came close to the quality and speed we got. Highly recommend.",
+          "WordPress resource hub for customer experience professionals, combining events, resources, forums, newsletter capture, and team-managed CMS editing.",
         featured: false,
         sortOrder: 3,
+        visible: true,
+      },
+      {
+        author: "CICM",
+        role: "Professional learning platform",
+        company: "Africa / global",
+        quote:
+          "Website and Tutor LMS build for customer management education, course delivery, registration, content discovery, and certification workflows.",
+        featured: false,
+        sortOrder: 4,
+        visible: true,
+      },
+      {
+        author: "TIMB",
+        role: "Public website redesign",
+        company: "Zimbabwe",
+        quote:
+          "Client-managed WordPress redesign with clearer navigation, responsive Elementor templates, content migration, SEO basics, documentation, and handover.",
+        featured: false,
+        sortOrder: 5,
+        visible: true,
+      },
+      {
+        author: "Presley Car Rental",
+        role: "Vehicle booking platform",
+        company: "Zimbabwe",
+        quote:
+          "Custom rental booking platform with vehicle availability, digital contracts, payments, admin workflows, and performance gains over the old Joomla and WordPress stack.",
+        featured: false,
+        sortOrder: 6,
+        visible: true,
+      },
+      {
+        author: "Eport",
+        role: "Asset management system",
+        company: "Full-stack assessment",
+        quote:
+          "Role-based asset management system with PostgreSQL, authentication, dashboards, analytics, audit trails, validation, documentation, and Vercel deployment.",
+        featured: false,
+        sortOrder: 7,
         visible: true,
       },
     ])
@@ -894,13 +941,13 @@ async function seed() {
     .insert(schema.trustedBrands)
     .values([
       { name: "The Design Show", sortOrder: 1, visible: true },
-      { name: "Tech24 Group", sortOrder: 2, visible: true },
+      { name: "Tech24 Group", websiteUrl: "https://tech24group.com/", sortOrder: 2, visible: true },
       { name: "Central", sortOrder: 3, visible: true },
-      { name: "CXAZ", sortOrder: 4, visible: true },
-      { name: "CICM", sortOrder: 5, visible: true },
+      { name: "CXAZ", websiteUrl: "https://cxaz.org", sortOrder: 4, visible: true },
+      { name: "CICM", websiteUrl: "https://cicmaglobal.com", sortOrder: 5, visible: true },
       { name: "TIMB", sortOrder: 6, visible: true },
-      { name: "Presley Car Rental", sortOrder: 7, visible: true },
-      { name: "Eport", sortOrder: 8, visible: true },
+      { name: "Presley Car Rental", websiteUrl: "https://presley.co.zw", sortOrder: 7, visible: true },
+      { name: "Eport", websiteUrl: "https://eport-asset-manager-beta.vercel.app/login", sortOrder: 8, visible: true },
     ])
     .onConflictDoNothing();
 

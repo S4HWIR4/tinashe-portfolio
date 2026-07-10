@@ -57,7 +57,7 @@ export const Testimonial = () => {
       <div className="container-x">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-3">
-            <span className="eyebrow">Kind words</span>
+            <span className="eyebrow">Local references</span>
 
             {all.length > 1 && (
               <div className="mt-8 flex lg:flex-col gap-2">
@@ -86,7 +86,7 @@ export const Testimonial = () => {
               }}
             >
               <blockquote className="font-display text-3xl md:text-5xl leading-[1.1] font-medium tracking-tight text-balance">
-                "{t.quote}"
+                {t.quote}
               </blockquote>
               <div className="mt-10 flex items-center gap-4">
                 {t.avatarUrl ? (

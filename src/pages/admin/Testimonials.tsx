@@ -4,22 +4,22 @@ const AdminTestimonials = () => (
   <CrudPage
     config={{
       table: "testimonials",
-      title: "Voices",
-      description: "Customer testimonials. Mark one as featured to show it on the homepage.",
+      title: "References",
+      description: "Project references shown on the homepage. Use verified client/project context instead of invented personal quotes.",
       hasVisible: true,
       hasFeatured: true,
       hasSortOrder: true,
       listColumns: [
-        { name: "author", label: "Author" },
-        { name: "role", label: "Role" },
-        { name: "company", label: "Company" },
+        { name: "author", label: "Reference" },
+        { name: "role", label: "Context" },
+        { name: "company", label: "Region / sector" },
         { name: "featured", label: "Featured" },
       ],
       fields: [
-        { name: "quote", label: "Quote", type: "textarea" },
-        { name: "author", label: "Author" },
-        { name: "role", label: "Role" },
-        { name: "company", label: "Company" },
+        { name: "quote", label: "Reference note", type: "textarea" },
+        { name: "author", label: "Reference / client" },
+        { name: "role", label: "Context" },
+        { name: "company", label: "Region / sector" },
         { name: "avatar_url", label: "Avatar", type: "image", folder: "avatars" },
       ],
     }}
