@@ -6,6 +6,15 @@ function getBlobPath(req: ApiRequest) {
   const pathname = rawUrl.split("?")[0] ?? "";
   const prefix = "/api/blob/";
 
+  if (pathname === "/api/blob-legacy") {
+    const legacyPath = new URL(rawUrl, "https://local.invalid").searchParams.get("path");
+    const decodedPath = legacyPath ? decodeURIComponent(legacyPath) : "";
+    if (!decodedPath) {
+      throw new ApiError("Blob path required", 400);
+    }
+    return decodedPath;
+  }
+
   if (!pathname.startsWith(prefix)) {
     throw new ApiError("Invalid blob path", 400);
   }

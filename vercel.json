@@ -5,6 +5,11 @@
     { "source": "/pricing", "destination": "/#services", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/api/blob/:folder/:file", "destination": "/api/blob-legacy?path=:folder/:file" },
+    {
+      "source": "/api/blob/:folder/:subfolder/:file",
+      "destination": "/api/blob-legacy?path=:folder/:subfolder/:file"
+    },
     {
       "source": "/work/:slug",
       "has": [
