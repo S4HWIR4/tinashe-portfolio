@@ -5,14 +5,40 @@ import { db } from "../db/client.js";
 import { user, session, account, verification } from "../db/schema.js";
 import { isAllowedAdminEmail, normalizeEmail } from "./admin-access.js";
 
+const PRODUCTION_ORIGIN = "https://tinashe.co.zw";
+const LOCAL_ORIGIN = "http://localhost:8080";
+
+function cleanOrigin(value: string | undefined) {
+  return value?.replace(/\/+$/, "");
+}
+
+const configuredOrigin = cleanOrigin(process.env.BETTER_AUTH_URL);
+const configuredVercelOrigin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
+const authOrigin =
+  process.env.VERCEL && (!configuredOrigin || configuredOrigin.startsWith("http://localhost"))
+    ? PRODUCTION_ORIGIN
+    : configuredOrigin || (process.env.VERCEL ? PRODUCTION_ORIGIN : LOCAL_ORIGIN);
+const trustedOrigins = Array.from(
+  new Set(
+    [
+      authOrigin,
+      configuredOrigin,
+      configuredVercelOrigin,
+      PRODUCTION_ORIGIN,
+      "https://www.tinashe.co.zw",
+      LOCAL_ORIGIN,
+    ].filter(Boolean) as string[]
+  )
+);
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "sqlite",
     schema: { user, session, account, verification },
   }),
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL,
-  trustedOrigins: process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : ["http://localhost:8080"],
+  baseURL: authOrigin,
+  trustedOrigins,
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID!,
