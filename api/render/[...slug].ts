@@ -3,7 +3,6 @@ import { db } from "../../src/db/client.js";
 import { tableMap } from "../../src/db/schema.js";
 import { renderHtmlDocument } from "../../src/lib/render-html.js";
 import { PUBLIC_CACHE_CONTROL } from "../../src/lib/public-routes.js";
-import { normalizeBlobProxyUrl } from "../../src/lib/blob.js";
 import type { ApiRequest, ApiResponse } from "../../src/lib/api.js";
 
 function extractSlug(url?: string): string | null {
@@ -107,7 +106,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const canonical = `https://tinashe.co.zw/work/${project.slug}`;
     const description =
       project.summary ?? project.tagline ?? `${project.client} case study by Tinashe Marufu.`;
-    const coverImage = project.coverImage ? normalizeBlobProxyUrl(project.coverImage) : project.coverImage;
+    const coverImage = project.coverImage;
 
     res.setHeader("Cache-Control", PUBLIC_CACHE_CONTROL);
     res.end(
