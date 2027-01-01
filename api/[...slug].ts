@@ -164,11 +164,42 @@ async function getPublicSetting(req: ApiRequest, res: ApiResponse, key: string) 
   if (!setting) {
     const defaultValue = getDefaultSiteSetting(key);
     if (!defaultValue) throw new ApiError("Not found", 404);
-    json(res, defaultValue);
+    json(res, normalizeBlobUrls(defaultValue));
     return;
   }
 
-  json(res, parseJsonFields([setting])[0].value);
+  json(res, normalizeBlobUrls(parseJsonFields([setting])[0].value));
+}
+
+// Normalize blob URLs in settings values (handles nested objects and arrays)
+function normalizeBlobUrls(value: unknown): unknown {
+  if (typeof value === "string") {
+    // Convert direct blob storage URLs to proxy URLs
+    if (value.includes(".blob.vercel-storage.com")) {
+      try {
+        const url = new URL(value);
+        if (url.hostname.endsWith(".blob.vercel-storage.com")) {
+          const pathname = decodeURIComponent(url.pathname.replace(/^\//, ""));
+          return `/api/blob/${encodeURIComponent(pathname)}`;
+        }
+      } catch {
+        // Not a valid URL, return as-is
+      }
+    }
+    return value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(normalizeBlobUrls);
+  }
+
+  if (value instanceof Date || value === null || typeof value !== "object") {
+    return value;
+  }
+
+  return Object.fromEntries(
+    Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, normalizeBlobUrls(v)])
+  );
 }
 
 // Public list endpoints
